@@ -1,0 +1,21 @@
+# data, caches and results stay out of git
+data/
+runs/
+*.zip
+*.tar
+*.npy
+*.npz
+*.pt
+
+# python / editors
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.claude/
+
+# secrets: never commit tokens
+.env
+*.token
+hf_token*

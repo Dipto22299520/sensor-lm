@@ -1,0 +1,22 @@
+# Model registry. Keys are what matrix files and command-line flags use.
+
+encoders:
+  chronos-tiny:  {hf_id: amazon/chronos-t5-tiny}
+  chronos-mini:  {hf_id: amazon/chronos-t5-mini}
+  chronos-small: {hf_id: amazon/chronos-t5-small}
+  chronos-base:  {hf_id: amazon/chronos-t5-base}
+  chronos-large: {hf_id: amazon/chronos-t5-large}   # SensorLLM's encoder
+  tiny-random:   {type: tiny_random, dim: 32, bins: 64, seed: 0}   # smoke tests only (offline, fake)
+
+llms:
+  # Gated: request access on each model page (real name + BRAC University).
+  llama-1b: {hf_id: meta-llama/Llama-3.2-1B}
+  llama-3b: {hf_id: meta-llama/Llama-3.2-3B}
+  llama-8b: {hf_id: meta-llama/Meta-Llama-3-8B}
+  # Not gated.
+  qwen-0.5b: {hf_id: Qwen/Qwen2.5-0.5B}
+  qwen-1.5b: {hf_id: Qwen/Qwen2.5-1.5B}
+  qwen-3b:   {hf_id: Qwen/Qwen2.5-3B}
+  qwen-7b:   {hf_id: Qwen/Qwen2.5-7B}
+  # Smoke tests only: a tiny random Llama with a byte-level tokenizer, no download.
+  tiny: {type: tiny, hidden_size: 64, intermediate_size: 128, num_layers: 2, num_heads: 4}

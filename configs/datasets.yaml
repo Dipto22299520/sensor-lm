@@ -1,0 +1,127 @@
+# Dataset definitions.
+#
+#   ASSUMED = not yet checked against the SensorLLM paper appendix (Li et al., EMNLP 2025).
+#             Check these before the full runs. Tell Dipto about any change
+#             (file, old value, new value).
+#   OURS    = a choice of this study, not of the paper. Example: validation subjects
+#             (the public SensorLLM code has no validation split, so we hold out
+#             training subjects for checkpoint selection).
+#
+# Each dataset's `assumed:` list is printed by prepare_data.py and in report.md.
+# Changing channels / window / stride / downsample means re-running prepare_data.py
+# AND cache_embeddings.py. Changing subjects only needs new runs.
+
+uci:
+  description: a smartphone worn on the waist (accelerometer in g, gyroscope in rad/s)
+  raw_dir: data/raw/UCI_HAR_Dataset
+  fs: 50
+  window: 128            # fixed by the dataset: 2.56 s windows with 50% overlap
+  stride: 64
+  # ASSUMED (UCI signal choice): total_acc keeps gravity. The alternative is body_acc_*.
+  channels:
+    - {name: acc_x,  desc: x-axis accelerometer, file: total_acc_x}
+    - {name: acc_y,  desc: y-axis accelerometer, file: total_acc_y}
+    - {name: acc_z,  desc: z-axis accelerometer, file: total_acc_z}
+    - {name: gyro_x, desc: x-axis gyroscope,     file: body_gyro_x}
+    - {name: gyro_y, desc: y-axis gyroscope,     file: body_gyro_y}
+    - {name: gyro_z, desc: z-axis gyroscope,     file: body_gyro_z}
+  labels: [[1, walking], [2, walking upstairs], [3, walking downstairs], [4, sitting], [5, standing], [6, lying]]
+  test_subjects: [2, 4, 9, 10, 12, 13, 18, 20, 24]   # official UCI-HAR test split (ASSUMED: the paper used it)
+  val_subjects: [3, 16, 27]                            # OURS: held-out training subjects
+  assumed: [channels (total_acc vs body_acc), test_subjects (official split)]
+
+mhealth:
+  description: sensors on the chest, left ankle and right lower arm (accelerometer in m/s^2, gyroscope in deg/s)
+  raw_dir: data/raw/MHEALTHDATASET
+  fs: 50
+  window: 100            # ASSUMED (2 s)
+  stride: 50             # ASSUMED (50% overlap)
+  label_col: 23
+  null_label: 0
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  # 15 channels: chest acc, left-ankle acc + gyro, right-arm acc + gyro (no ECG, no magnetometer)
+  channels:
+    - {name: chest_acc_x,  desc: chest x-axis accelerometer,      col: 0}
+    - {name: chest_acc_y,  desc: chest y-axis accelerometer,      col: 1}
+    - {name: chest_acc_z,  desc: chest z-axis accelerometer,      col: 2}
+    - {name: ankle_acc_x,  desc: left-ankle x-axis accelerometer, col: 5}
+    - {name: ankle_acc_y,  desc: left-ankle y-axis accelerometer, col: 6}
+    - {name: ankle_acc_z,  desc: left-ankle z-axis accelerometer, col: 7}
+    - {name: ankle_gyro_x, desc: left-ankle x-axis gyroscope,     col: 8}
+    - {name: ankle_gyro_y, desc: left-ankle y-axis gyroscope,     col: 9}
+    - {name: ankle_gyro_z, desc: left-ankle z-axis gyroscope,     col: 10}
+    - {name: arm_acc_x,    desc: right-arm x-axis accelerometer,  col: 14}
+    - {name: arm_acc_y,    desc: right-arm y-axis accelerometer,  col: 15}
+    - {name: arm_acc_z,    desc: right-arm z-axis accelerometer,  col: 16}
+    - {name: arm_gyro_x,   desc: right-arm x-axis gyroscope,      col: 17}
+    - {name: arm_gyro_y,   desc: right-arm y-axis gyroscope,      col: 18}
+    - {name: arm_gyro_z,   desc: right-arm z-axis gyroscope,      col: 19}
+  labels: [[1, standing still], [2, sitting and relaxing], [3, lying down], [4, walking], [5, climbing stairs],
+           [6, waist bends forward], [7, frontal elevation of arms], [8, knees bending], [9, cycling],
+           [10, jogging], [11, running], [12, jumping front and back]]
+  test_subjects: [9, 10]   # ASSUMED
+  val_subjects: [8]        # OURS
+  assumed: [window, stride, test_subjects]
+
+pamap2:
+  description: IMUs on the wrist, chest and ankle (accelerometer in m/s^2, gyroscope in rad/s, magnetometer in uT)
+  raw_dir: data/raw/PAMAP2_Dataset
+  fs: 100
+  downsample: 2            # ASSUMED: 100 Hz -> 50 Hz
+  window: 100              # ASSUMED (2 s at 50 Hz)
+  stride: 50               # ASSUMED (50% overlap)
+  label_col: 1
+  null_label: 0
+  subjects: [101, 102, 103, 104, 105, 106, 107, 108]
+  exclude_subjects: [109]  # ASSUMED: subject 109 has almost no protocol data
+  # 27 channels: wrist / chest / ankle x (acc +-16g, gyro, magnetometer)
+  channels:
+    - {name: hand_acc_x,   desc: wrist x-axis accelerometer, col: 4}
+    - {name: hand_acc_y,   desc: wrist y-axis accelerometer, col: 5}
+    - {name: hand_acc_z,   desc: wrist z-axis accelerometer, col: 6}
+    - {name: hand_gyro_x,  desc: wrist x-axis gyroscope,     col: 10}
+    - {name: hand_gyro_y,  desc: wrist y-axis gyroscope,     col: 11}
+    - {name: hand_gyro_z,  desc: wrist z-axis gyroscope,     col: 12}
+    - {name: hand_mag_x,   desc: wrist x-axis magnetometer,  col: 13}
+    - {name: hand_mag_y,   desc: wrist y-axis magnetometer,  col: 14}
+    - {name: hand_mag_z,   desc: wrist z-axis magnetometer,  col: 15}
+    - {name: chest_acc_x,  desc: chest x-axis accelerometer, col: 21}
+    - {name: chest_acc_y,  desc: chest y-axis accelerometer, col: 22}
+    - {name: chest_acc_z,  desc: chest z-axis accelerometer, col: 23}
+    - {name: chest_gyro_x, desc: chest x-axis gyroscope,     col: 27}
+    - {name: chest_gyro_y, desc: chest y-axis gyroscope,     col: 28}
+    - {name: chest_gyro_z, desc: chest z-axis gyroscope,     col: 29}
+    - {name: chest_mag_x,  desc: chest x-axis magnetometer,  col: 30}
+    - {name: chest_mag_y,  desc: chest y-axis magnetometer,  col: 31}
+    - {name: chest_mag_z,  desc: chest z-axis magnetometer,  col: 32}
+    - {name: ankle_acc_x,  desc: ankle x-axis accelerometer, col: 38}
+    - {name: ankle_acc_y,  desc: ankle y-axis accelerometer, col: 39}
+    - {name: ankle_acc_z,  desc: ankle z-axis accelerometer, col: 40}
+    - {name: ankle_gyro_x, desc: ankle x-axis gyroscope,     col: 44}
+    - {name: ankle_gyro_y, desc: ankle y-axis gyroscope,     col: 45}
+    - {name: ankle_gyro_z, desc: ankle z-axis gyroscope,     col: 46}
+    - {name: ankle_mag_x,  desc: ankle x-axis magnetometer,  col: 47}
+    - {name: ankle_mag_y,  desc: ankle y-axis magnetometer,  col: 48}
+    - {name: ankle_mag_z,  desc: ankle z-axis magnetometer,  col: 49}
+  labels: [[1, lying], [2, sitting], [3, standing], [4, walking], [5, running], [6, cycling], [7, Nordic walking],
+           [12, ascending stairs], [13, descending stairs], [16, vacuum cleaning], [17, ironing], [24, rope jumping]]
+  test_subjects: [105, 106]   # ASSUMED
+  val_subjects: [102]         # OURS
+  assumed: [downsample, window, stride, exclude_subjects, test_subjects]
+
+# Synthetic data for the smoke test (scripts/smoke_test.py). Numbers from it mean nothing.
+fake:
+  description: a synthetic test device
+  synthetic: true
+  fs: 25
+  window: 64
+  stride: 32
+  channels:
+    - {name: acc_x, desc: x-axis accelerometer}
+    - {name: acc_y, desc: y-axis accelerometer}
+    - {name: acc_z, desc: z-axis accelerometer}
+  labels: [[0, still], [1, walking], [2, running], [3, lying]]
+  subjects: [1, 2, 3, 4, 5, 6]
+  test_subjects: [6]
+  val_subjects: [5]
+  assumed: []

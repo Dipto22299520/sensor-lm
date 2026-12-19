@@ -1,0 +1,73 @@
+# Main study matrix. Results go to runs/main/; `python scripts/analyze.py configs/matrix_main.yaml`
+# writes runs/main/report.md.
+#
+# Do NOT change conditions, splits or hyperparameters without telling Dipto
+# (exception: batch_size / grad_accum for GPU memory; keep batch_size x grad_accum the same).
+# Note any change: file, old value, new value.
+
+name: main
+out_dir: runs/main
+data_root: data
+encoder: chronos-large
+
+datasets: [uci, mhealth, pamap2]
+llms: [llama-3b]          # if Llama access is not ready: [qwen-3b]
+seeds: [0, 1, 2]
+conditions:               # analyze.py lists them in this order
+  - sensorllm
+  - no_smry
+  - smry_only
+  - llm_random
+  - no_stage1
+  - chronos_mlp
+  - chronos_mlp_stats
+  - stats_only
+reference: sensorllm       # every condition is compared to this one
+
+llm_dtype: bfloat16
+encoder_dtype: bfloat16
+
+# Stage 1: sensor-language alignment (trend descriptions, LM loss). The LLM is frozen;
+# the alignment MLP and the channel marker embeddings are trained.
+stage1:
+  epochs: 2                # OURS; each epoch uses one random channel per training window
+  batch_size: 8
+  grad_accum: 4            # effective batch 32
+  lr: 1.0e-3               # OURS
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  max_answer_tokens: 160
+  eval_max_samples: 512    # validation windows used for the val LM loss
+  eval_batch_size: 16
+  gradient_checkpointing: true
+  online_encoder: [pamap2] # these datasets run Chronos on the fly (a full PAMAP2 cache is ~100 GB)
+  preload_cache: false     # true = load the whole cache into RAM (needs High-RAM)
+  num_workers: 2
+
+# Stage 2: task-aware tuning (classification head on the last token).
+stage2:
+  epochs: 3                # OURS; best epoch picked on the validation subjects
+  batch_size: 4
+  grad_accum: 8            # effective batch 32
+  lr: 5.0e-4               # OURS
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  pool: last               # last-token pooling (ASSUMED, as in LlamaForSequenceClassification)
+  head_norm: true          # OURS: LayerNorm before the linear head, same for every condition
+                           # (without it the pretrained LLM starts with huge logits)
+  train_llm: frozen        # ASSUMED: LLM frozen in stage 2. 'lora' is supported (needs peft).
+  eval_batch_size: 8
+  gradient_checkpointing: true
+  online_encoder: [pamap2]
+  preload_cache: false
+  num_workers: 2
+
+# No-LLM baselines on the same frozen tokens (mean-pooled per channel).
+mlp:
+  hidden: [512, 512]       # ~3.4M parameters on UCI with Mean/StdDev
+  dropout: 0.1
+  epochs: 200
+  batch_size: 256
+  lr: 1.0e-3
+  weight_decay: 1.0e-4
+  patience: 20             # early stopping on validation macro-F1

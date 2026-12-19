@@ -1,0 +1,35 @@
+# Smoke test: synthetic data, tiny random encoder and LLM, offline, a few minutes.
+# Run it with: python scripts/smoke_test.py      (numbers from it mean nothing)
+
+name: smoke
+out_dir: runs/smoke
+data_root: runs/smoke/data
+encoder: tiny-random
+
+datasets: [fake]
+llms: [tiny]
+seeds: [0, 1]
+conditions: [sensorllm, no_smry, smry_only, llm_random, no_stage1, stats_shuffled,
+             chronos_mlp, chronos_mlp_stats, stats_only]
+reference: sensorllm
+llm_dtype: bfloat16
+
+stage1:
+  epochs: 1
+  batch_size: 8
+  grad_accum: 2
+  eval_max_samples: 16
+  num_workers: 0
+  log_every: 5
+
+stage2:
+  epochs: 2
+  batch_size: 8
+  grad_accum: 2
+  eval_batch_size: 16
+  num_workers: 0
+  log_every: 5
+
+mlp:
+  epochs: 30
+  patience: 10

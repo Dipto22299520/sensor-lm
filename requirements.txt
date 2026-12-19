@@ -1,0 +1,13 @@
+# torch is preinstalled on Colab; install a CUDA build yourself elsewhere.
+torch>=2.1
+transformers>=4.43,<5
+accelerate>=0.30
+chronos-forecasting>=1.4
+numpy
+pandas
+scipy
+scikit-learn
+pyyaml
+tqdm
+# only needed for stage2.train_llm: lora
+peft>=0.10
