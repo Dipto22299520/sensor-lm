@@ -11,12 +11,14 @@ Config: `matrix_main.yaml` · encoder `chronos-large` · reference condition `se
 | Condition | What changes | Macro-F1 | Accuracy | Seeds | Δ vs sensorllm | 95% CI | p (boot) | p (t) |
 |---|---|---|---|---|---|---|---|---|
 | `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 89.8 | 89.5 | 1 | – | – | – | – |
+| `no_smry` | Remove the Mean/StdDev text | 89.3 | 88.9 | 1 | -0.4 | [-3.0, +2.4] | 0.775 | – |
 | `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 89.5 | 89.2 | 1 | -0.2 | [-2.6, +2.6] | 0.835 | – |
 | `chronos_mlp_stats` | Chronos + Mean/StdDev features + MLP | 90.7 | 90.5 | 1 | +1.0 | [-2.2, +3.8] | 0.481 | – |
 | `stats_only` | Mean/StdDev features only + MLP | 79.0 | 79.5 | 1 | -10.8 | [-18.0, -4.2] | 0.001 | – |
 
 Key comparisons:
 
+- `no_smry` − `sensorllm`: **-0.4** macro-F1 (95% CI -3.0 to +2.4, 1 seed(s), 9 test subjects, bootstrap over subjects)
 - `chronos_mlp_stats` − `sensorllm`: **+1.0** macro-F1 (95% CI -2.2 to +3.8, 1 seed(s), 9 test subjects, bootstrap over subjects)
 
 Per-class F1 (uci · llama-3b):
@@ -24,6 +26,7 @@ Per-class F1 (uci · llama-3b):
 | Condition | walking | walking upstairs | walking downstairs | sitting | standing | lying |
 |---|---|---|---|---|---|---|
 | `sensorllm` | 95.8 | 93.4 | 95.4 | 81.0 | 87.4 | 85.5 |
+| `no_smry` | 97.7 | 97.2 | 97.4 | 76.1 | 81.6 | 85.9 |
 | `chronos_mlp` | 96.1 | 95.2 | 96.6 | 78.5 | 82.7 | 88.2 |
 | `chronos_mlp_stats` | 93.5 | 93.0 | 97.5 | 82.6 | 85.7 | 92.1 |
 | `stats_only` | 69.5 | 68.8 | 69.1 | 82.9 | 86.1 | 97.4 |
@@ -60,8 +63,9 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | `uci/_nollm/chronos_mlp/seed0` | 89.53 | 89.18 | 91.66 | 18 | 0.1 | 3,411,974 |
 | `uci/_nollm/chronos_mlp_stats/seed0` | 90.74 | 90.46 | 92.52 | 26 | 0.1 | 3,418,118 |
 | `uci/_nollm/stats_only/seed0` | 78.99 | 79.54 | 85.63 | 18 | 0.0 | 272,390 |
+| `uci/llama-3b/no_smry/seed0` | 89.32 | 88.87 | 89.16 | 2 | 79.0 | 12,650,502 |
 | `uci/llama-3b/sensorllm/seed0` | 89.76 | 89.51 | 91.36 | 2 | 93.4 | 12,650,502 |
 
 ## Status
 
-4 finished runs. 68 of 72 jobs in the full config are not finished yet.
+5 finished runs. 67 of 72 jobs in the full config are not finished yet.
