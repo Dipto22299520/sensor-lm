@@ -1,0 +1,67 @@
+# Report: main
+
+Config: `matrix_main.yaml` · encoder `chronos-large` · reference condition `sensorllm` · macro-F1 and accuracy in %, mean ± SD over seeds.
+
+Δ = condition − reference (macro-F1 points, mean over matched seeds). CI and p (boot) come from a paired bootstrap over test **subjects** (over **windows** when a dataset has fewer than 5 test subjects: those CIs are too narrow); p (t) is a paired t-test over seeds.
+
+## uci
+
+### uci · llama-3b
+
+| Condition | What changes | Macro-F1 | Accuracy | Seeds | Δ vs sensorllm | 95% CI | p (boot) | p (t) |
+|---|---|---|---|---|---|---|---|---|
+| `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 89.8 | 89.5 | 1 | – | – | – | – |
+| `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 89.5 | 89.2 | 1 | -0.2 | [-2.6, +2.6] | 0.835 | – |
+| `chronos_mlp_stats` | Chronos + Mean/StdDev features + MLP | 90.7 | 90.5 | 1 | +1.0 | [-2.2, +3.8] | 0.481 | – |
+| `stats_only` | Mean/StdDev features only + MLP | 79.0 | 79.5 | 1 | -10.8 | [-18.0, -4.2] | 0.001 | – |
+
+Key comparisons:
+
+- `chronos_mlp_stats` − `sensorllm`: **+1.0** macro-F1 (95% CI -2.2 to +3.8, 1 seed(s), 9 test subjects, bootstrap over subjects)
+
+Per-class F1 (uci · llama-3b):
+
+| Condition | walking | walking upstairs | walking downstairs | sitting | standing | lying |
+|---|---|---|---|---|---|---|
+| `sensorllm` | 95.8 | 93.4 | 95.4 | 81.0 | 87.4 | 85.5 |
+| `chronos_mlp` | 96.1 | 95.2 | 96.6 | 78.5 | 82.7 | 88.2 |
+| `chronos_mlp_stats` | 93.5 | 93.0 | 97.5 | 82.6 | 85.7 | 92.1 |
+| `stats_only` | 69.5 | 68.8 | 69.1 | 82.9 | 86.1 | 97.4 |
+
+Example `sensorllm` input (uci, first test window):
+
+```
+The following motion sensor data come from a smartphone worn on the waist (accelerometer in g, gyroscope in rad/s), sampled at 50 Hz for 2.56 seconds.
+x-axis accelerometer: <acc_x_start>[129 sensor tokens]<acc_x_end>
+y-axis accelerometer: <acc_y_start>[129 sensor tokens]<acc_y_end>
+z-axis accelerometer: <acc_z_start>[129 sensor tokens]<acc_z_end>
+x-axis gyroscope: <gyro_x_start>[129 sensor tokens]<gyro_x_end>
+y-axis gyroscope: <gyro_y_start>[129 sensor tokens]<gyro_y_end>
+z-axis gyroscope: <gyro_z_start>[129 sensor tokens]<gyro_z_end>
+Statistics for each channel:
+x-axis accelerometer: Mean=0.994, StdDev=0.020
+y-axis accelerometer: Mean=-0.268, StdDev=0.010
+z-axis accelerometer: Mean=0.139, StdDev=0.020
+x-axis gyroscope: Mean=0.152, StdDev=0.103
+y-axis gyroscope: Mean=-0.008, StdDev=0.142
+z-axis gyroscope: Mean=0.046, StdDev=0.031
+Question: Which activity is the person performing? Options: walking, walking upstairs, walking downstairs, sitting, standing, lying.
+Answer:
+```
+
+**ASSUMED fields for uci** (check against the paper appendix): channels (total_acc vs body_acc), test_subjects (official split)
+
+Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
+
+## Runs
+
+| Run | Test F1 | Acc | Val F1 | Best epoch | Minutes | Trainable params |
+|---|---|---|---|---|---|---|
+| `uci/_nollm/chronos_mlp/seed0` | 89.53 | 89.18 | 91.66 | 18 | 0.1 | 3,411,974 |
+| `uci/_nollm/chronos_mlp_stats/seed0` | 90.74 | 90.46 | 92.52 | 26 | 0.1 | 3,418,118 |
+| `uci/_nollm/stats_only/seed0` | 78.99 | 79.54 | 85.63 | 18 | 0.0 | 272,390 |
+| `uci/llama-3b/sensorllm/seed0` | 89.76 | 89.51 | 91.36 | 2 | 93.4 | 12,650,502 |
+
+## Status
+
+4 finished runs. 68 of 72 jobs in the full config are not finished yet.

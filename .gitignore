@@ -1,10 +1,12 @@
-# data, caches and results stay out of git
+# data, caches and large checkpoints stay out of git (track lightweight results in runs/main/)
 data/
-runs/
+runs/smoke/
+runs/main/_logs/
 *.zip
 *.tar
 *.npy
 *.npz
+!runs/main/**/preds.npz
 *.pt
 
 # python / editors
