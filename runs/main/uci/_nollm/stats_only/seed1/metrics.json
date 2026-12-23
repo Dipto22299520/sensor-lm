@@ -1,0 +1,313 @@
+{
+  "job": "uci/_nollm/stats_only/seed1",
+  "dataset": "uci",
+  "llm": "_nollm",
+  "condition": "stats_only",
+  "seed": 1,
+  "accuracy": 80.65829657278589,
+  "macro_f1": 80.08587574200105,
+  "weighted_f1": 80.72545323167085,
+  "per_class_f1": {
+    "walking": 74.87875848690592,
+    "walking upstairs": 68.9289501590668,
+    "walking downstairs": 70.91346153846155,
+    "sitting": 82.45614035087719,
+    "standing": 85.91674047829937,
+    "lying": 97.42120343839542
+  },
+  "support": {
+    "walking": 496,
+    "walking upstairs": 471,
+    "walking downstairs": 420,
+    "sitting": 491,
+    "standing": 532,
+    "lying": 537
+  },
+  "confusion": [
+    [
+      386,
+      39,
+      71,
+      0,
+      0,
+      0
+    ],
+    [
+      100,
+      325,
+      46,
+      0,
+      0,
+      0
+    ],
+    [
+      47,
+      78,
+      295,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      0,
+      376,
+      112,
+      0
+    ],
+    [
+      1,
+      1,
+      0,
+      45,
+      485,
+      0
+    ],
+    [
+      0,
+      27,
+      0,
+      0,
+      0,
+      510
+    ]
+  ],
+  "val_macro_f1": 85.92268164380225,
+  "best_epoch": 8,
+  "history": [
+    {
+      "epoch": 0,
+      "val_macro_f1": 85.09095068330339
+    },
+    {
+      "epoch": 1,
+      "val_macro_f1": 82.5520446099518
+    },
+    {
+      "epoch": 2,
+      "val_macro_f1": 83.2925744932324
+    },
+    {
+      "epoch": 3,
+      "val_macro_f1": 83.94960129662604
+    },
+    {
+      "epoch": 4,
+      "val_macro_f1": 85.16159469024787
+    },
+    {
+      "epoch": 5,
+      "val_macro_f1": 85.85682722927551
+    },
+    {
+      "epoch": 6,
+      "val_macro_f1": 84.73419955659269
+    },
+    {
+      "epoch": 7,
+      "val_macro_f1": 85.3764849536701
+    },
+    {
+      "epoch": 8,
+      "val_macro_f1": 85.92268164380225
+    },
+    {
+      "epoch": 9,
+      "val_macro_f1": 84.3242446629539
+    },
+    {
+      "epoch": 10,
+      "val_macro_f1": 85.24182850366155
+    },
+    {
+      "epoch": 11,
+      "val_macro_f1": 84.11990682003561
+    },
+    {
+      "epoch": 12,
+      "val_macro_f1": 84.91282266870277
+    },
+    {
+      "epoch": 13,
+      "val_macro_f1": 83.5240981802541
+    },
+    {
+      "epoch": 14,
+      "val_macro_f1": 83.21537058689162
+    },
+    {
+      "epoch": 15,
+      "val_macro_f1": 82.55179226447451
+    },
+    {
+      "epoch": 16,
+      "val_macro_f1": 84.73254112957447
+    },
+    {
+      "epoch": 17,
+      "val_macro_f1": 84.63224292618216
+    },
+    {
+      "epoch": 18,
+      "val_macro_f1": 83.90103768502503
+    },
+    {
+      "epoch": 19,
+      "val_macro_f1": 83.0016578288034
+    },
+    {
+      "epoch": 20,
+      "val_macro_f1": 83.1420312893219
+    },
+    {
+      "epoch": 21,
+      "val_macro_f1": 82.43597995336567
+    },
+    {
+      "epoch": 22,
+      "val_macro_f1": 84.11812862613833
+    },
+    {
+      "epoch": 23,
+      "val_macro_f1": 82.9957604658082
+    },
+    {
+      "epoch": 24,
+      "val_macro_f1": 82.83281172778463
+    },
+    {
+      "epoch": 25,
+      "val_macro_f1": 81.91226741706187
+    },
+    {
+      "epoch": 26,
+      "val_macro_f1": 83.48532440598164
+    },
+    {
+      "epoch": 27,
+      "val_macro_f1": 81.52951302630922
+    },
+    {
+      "epoch": 28,
+      "val_macro_f1": 82.51471582304357
+    }
+  ],
+  "n_train": 6269,
+  "n_val": 1083,
+  "n_test": 2947,
+  "trainable_params": 272390,
+  "n_features": 12,
+  "example_input": "12 features: per-channel Mean/StdDev",
+  "minutes": 0.02,
+  "config": {
+    "name": "main",
+    "out_dir": "runs/main",
+    "data_root": "data",
+    "datasets_file": "configs/datasets.yaml",
+    "models_file": "configs/models.yaml",
+    "encoder": "chronos-large",
+    "datasets": [
+      "uci",
+      "mhealth",
+      "pamap2"
+    ],
+    "llms": [
+      "llama-3b"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "conditions": [
+      "sensorllm",
+      "no_smry",
+      "smry_only",
+      "llm_random",
+      "no_stage1",
+      "chronos_mlp",
+      "chronos_mlp_stats",
+      "stats_only"
+    ],
+    "reference": "sensorllm",
+    "llm_dtype": "bfloat16",
+    "encoder_dtype": "bfloat16",
+    "stage1": {
+      "epochs": 2,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "max_answer_tokens": 160,
+      "max_trend_segments": 6,
+      "eval_max_samples": 512,
+      "eval_batch_size": 16,
+      "gradient_checkpointing": true,
+      "online_encoder": [
+        "pamap2"
+      ],
+      "preload_cache": false,
+      "num_workers": 2,
+      "log_every": 20,
+      "max_train_windows": null
+    },
+    "stage2": {
+      "epochs": 3,
+      "batch_size": 4,
+      "grad_accum": 8,
+      "lr": 0.0005,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "pool": "last",
+      "head_norm": true,
+      "train_llm": "frozen",
+      "lora": {
+        "r": 16,
+        "alpha": 32,
+        "dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ]
+      },
+      "eval_batch_size": 8,
+      "gradient_checkpointing": true,
+      "online_encoder": [
+        "pamap2"
+      ],
+      "preload_cache": false,
+      "num_workers": 2,
+      "log_every": 20,
+      "max_train_windows": null
+    },
+    "mlp": {
+      "hidden": [
+        512,
+        512
+      ],
+      "dropout": 0.1,
+      "epochs": 200,
+      "batch_size": 256,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 20
+    },
+    "_path": "configs\\matrix_main.yaml"
+  },
+  "condition_spec": {
+    "kind": "mlp",
+    "sensor": false,
+    "stats": "real",
+    "help": "Mean/StdDev features only + MLP"
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  }
+}
