@@ -1,0 +1,50 @@
+{
+  "job": "uci/llama-3b/stage1/random/seed2",
+  "best_val_lm_loss": 1.4721026755869389,
+  "best_epoch": 1,
+  "history": [
+    {
+      "tag": "stage1 uci/llama-3b/stage1/random/seed2",
+      "epoch": 0,
+      "val_score": -1.6601758487522602,
+      "val_lm_loss": 1.6601758487522602,
+      "improved": true,
+      "epoch_minutes": 6.54
+    },
+    {
+      "tag": "stage1 uci/llama-3b/stage1/random/seed2",
+      "epoch": 1,
+      "val_score": -1.4721026755869389,
+      "val_lm_loss": 1.4721026755869389,
+      "improved": true,
+      "epoch_minutes": 6.54
+    }
+  ],
+  "example_input": "The following motion sensor data come from a smartphone worn on the waist (accelerometer in g, gyroscope in rad/s), sampled at 50 Hz for 2.56 seconds.\ny-axis accelerometer: <acc_y_start>[129 sensor tokens]<acc_y_end>\nQuestion: Describe the trends in the y-axis accelerometer data.\nAnswer: The y-axis accelerometer signal covers 2.56 seconds. It starts at -0.27 and ends at -0.27, with a minimum of -0.28 and a maximum of -0.24. From 0.00 to 0.18 seconds it moves upward from -0.27 to -0.25; from 0.18 to 0.66 seconds it moves downward from -0.25 to -0.27; from 0.66 to 0.94 seconds it moves upward from -0.27 to -0.25; from 0.94 to 2.50 seconds it moves downward from -0.25 to -0.28; from 2.50 to 2.56 seconds it stays steady around -0.28. There are 4 trend changes, and the overall trend is downward.",
+  "minutes": 13.13,
+  "config": {
+    "epochs": 2,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1.0,
+    "max_answer_tokens": 160,
+    "max_trend_segments": 6,
+    "eval_max_samples": 512,
+    "eval_batch_size": 16,
+    "gradient_checkpointing": true,
+    "online_encoder": [
+      "pamap2"
+    ],
+    "preload_cache": false,
+    "num_workers": 2,
+    "log_every": 20,
+    "max_train_windows": null
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  }
+}
