@@ -11,7 +11,7 @@ Config: `matrix_main.yaml` · encoder `chronos-large` · reference condition `se
 | Condition | What changes | Macro-F1 | Accuracy | Seeds | Δ vs sensorllm | 95% CI | p (boot) | p (t) |
 |---|---|---|---|---|---|---|---|---|
 | `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 90.2 ± 0.4 | 89.9 ± 0.4 | 3 | – | – | – | – |
-| `no_smry` | Remove the Mean/StdDev text | 89.0 ± 0.4 | 88.6 ± 0.4 | 2 | -1.1 | [-3.2, +1.1] | 0.290 | 0.352 |
+| `no_smry` | Remove the Mean/StdDev text | 89.0 ± 0.3 | 88.5 ± 0.3 | 3 | -1.2 | [-3.7, +1.5] | 0.364 | 0.099 |
 | `smry_only` | Only the Mean/StdDev text, no sensor tokens | 45.4 ± 9.1 | 53.1 ± 6.7 | 2 | -44.8 | [-47.1, -42.3] | <0.001 | 0.096 |
 | `llm_random` | Same LLM architecture, random weights | 88.2 ± 0.6 | 87.8 ± 0.5 | 2 | -2.0 | [-3.6, +0.1] | 0.057 | 0.250 |
 | `no_stage1` | Skip stage-1 alignment | 86.5 ± 2.6 | 86.3 ± 2.9 | 2 | -3.7 | [-5.5, -2.1] | <0.001 | 0.350 |
@@ -21,7 +21,7 @@ Config: `matrix_main.yaml` · encoder `chronos-large` · reference condition `se
 
 Key comparisons:
 
-- `no_smry` − `sensorllm`: **-1.1** macro-F1 (95% CI -3.2 to +1.1, 2 seed(s), 9 test subjects, bootstrap over subjects)
+- `no_smry` − `sensorllm`: **-1.2** macro-F1 (95% CI -3.7 to +1.5, 3 seed(s), 9 test subjects, bootstrap over subjects)
 - `smry_only` − `sensorllm`: **-44.8** macro-F1 (95% CI -47.1 to -42.3, 2 seed(s), 9 test subjects, bootstrap over subjects)
 - `llm_random` − `sensorllm`: **-2.0** macro-F1 (95% CI -3.6 to +0.1, 2 seed(s), 9 test subjects, bootstrap over subjects)
 - `no_stage1` − `sensorllm`: **-3.7** macro-F1 (95% CI -5.5 to -2.1, 2 seed(s), 9 test subjects, bootstrap over subjects)
@@ -32,7 +32,7 @@ Per-class F1 (uci · llama-3b):
 | Condition | walking | walking upstairs | walking downstairs | sitting | standing | lying |
 |---|---|---|---|---|---|---|
 | `sensorllm` | 95.7 | 93.9 | 96.4 | 79.9 | 86.1 | 89.0 |
-| `no_smry` | 97.5 | 97.1 | 97.2 | 75.3 | 81.5 | 85.5 |
+| `no_smry` | 97.8 | 97.3 | 97.4 | 74.6 | 81.8 | 84.9 |
 | `smry_only` | 42.3 | 49.6 | 0.0 | 38.4 | 63.2 | 78.8 |
 | `llm_random` | 96.7 | 95.2 | 96.4 | 74.0 | 81.3 | 85.4 |
 | `no_stage1` | 94.7 | 94.4 | 91.2 | 69.5 | 80.3 | 88.6 |
@@ -79,6 +79,7 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | `uci/llama-3b/llm_random/seed1` | 87.75 | 87.44 | 88.35 | 2 | 92.2 | 12,650,502 |
 | `uci/llama-3b/no_smry/seed0` | 89.32 | 88.87 | 89.16 | 2 | 79.0 | 12,650,502 |
 | `uci/llama-3b/no_smry/seed1` | 88.71 | 88.26 | 86.63 | 2 | 78.5 | 12,650,502 |
+| `uci/llama-3b/no_smry/seed2` | 88.87 | 88.46 | 88.67 | 2 | 78.7 | 12,650,502 |
 | `uci/llama-3b/no_stage1/seed0` | 88.32 | 88.29 | 86.19 | 2 | 92.8 | 12,650,502 |
 | `uci/llama-3b/no_stage1/seed1` | 84.58 | 84.22 | 84.24 | 2 | 92.7 | 12,650,502 |
 | `uci/llama-3b/sensorllm/seed0` | 89.76 | 89.51 | 91.36 | 2 | 93.4 | 12,650,502 |
@@ -89,4 +90,4 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 
 ## Status
 
-17 finished runs. 55 of 72 jobs in the full config are not finished yet.
+18 finished runs. 54 of 72 jobs in the full config are not finished yet.
