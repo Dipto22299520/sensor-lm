@@ -1,0 +1,2 @@
+{"tag": "uci/llama-3b/smry_only/seed1", "epoch": 0, "step": 20, "loss": 1.8882228329777717, "lr": 0.0004999659458384928, "batch": "160/1568", "epoch_eta_min": 2.9}
+{"tag": "uci/llama-3b/smry_only/seed1", "epoch": 0, "step": 40, "loss": 1.8469142489135266, "lr": 0.0004980009963238608, "batch": "320/1568", "epoch_eta_min": 1.9}
