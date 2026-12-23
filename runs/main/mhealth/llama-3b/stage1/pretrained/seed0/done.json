@@ -1,0 +1,50 @@
+{
+  "job": "mhealth/llama-3b/stage1/pretrained/seed0",
+  "best_val_lm_loss": 0.3651964133605361,
+  "best_epoch": 1,
+  "history": [
+    {
+      "tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed0",
+      "epoch": 0,
+      "val_score": -0.3849661387503147,
+      "val_lm_loss": 0.3849661387503147,
+      "improved": true,
+      "epoch_minutes": 4.86
+    },
+    {
+      "tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed0",
+      "epoch": 1,
+      "val_score": -0.3651964133605361,
+      "val_lm_loss": 0.3651964133605361,
+      "improved": true,
+      "epoch_minutes": 4.85
+    }
+  ],
+  "example_input": "The following motion sensor data come from sensors on the chest, left ankle and right lower arm (accelerometer in m/s^2, gyroscope in deg/s), sampled at 50 Hz for 2.00 seconds.\nright-arm z-axis gyroscope: <arm_gyro_z_start>[101 sensor tokens]<arm_gyro_z_end>\nQuestion: Describe the trends in the right-arm z-axis gyroscope data.\nAnswer: The right-arm z-axis gyroscope signal covers 2.00 seconds. It starts at -0.33 and ends at -0.48, with a minimum of -0.49 and a maximum of -0.31. From 0.00 to 0.50 seconds it stays steady around -0.33; from 0.50 to 1.90 seconds it moves downward from -0.31 to -0.49; from 1.90 to 2.00 seconds it stays steady around -0.49. There are 2 trend changes, and the overall trend is downward.",
+  "minutes": 9.89,
+  "config": {
+    "epochs": 2,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1.0,
+    "max_answer_tokens": 160,
+    "max_trend_segments": 6,
+    "eval_max_samples": 512,
+    "eval_batch_size": 16,
+    "gradient_checkpointing": true,
+    "online_encoder": [
+      "pamap2"
+    ],
+    "preload_cache": false,
+    "num_workers": 2,
+    "log_every": 20,
+    "max_train_windows": null
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  }
+}

@@ -1,0 +1,5 @@
+{"tag": "mhealth/llama-3b/sensorllm/seed0", "epoch": 0, "step": 20, "loss": 2.1755020026117564, "lr": 0.0004996746453067773, "batch": "160/1178", "epoch_eta_min": 55.3}
+{"tag": "mhealth/llama-3b/sensorllm/seed0", "epoch": 0, "step": 40, "loss": 0.8668130501173437, "lr": 0.0004951740754606297, "batch": "320/1178", "epoch_eta_min": 46.2}
+{"tag": "mhealth/llama-3b/sensorllm/seed0", "epoch": 0, "step": 60, "loss": 0.6508498665411026, "lr": 0.0004854722228887135, "batch": "480/1178", "epoch_eta_min": 37.4}
+{"tag": "mhealth/llama-3b/sensorllm/seed0", "epoch": 0, "step": 80, "loss": 0.8205798863433301, "lr": 0.0004707749090184997, "batch": "640/1178", "epoch_eta_min": 28.8}
+{"tag": "mhealth/llama-3b/sensorllm/seed0", "epoch": 0, "step": 100, "loss": 1.4055194690823556, "lr": 0.000451393932251205, "batch": "800/1178", "epoch_eta_min": 20.2}
