@@ -10,7 +10,7 @@ Config: `matrix_main.yaml` · encoder `chronos-large` · reference condition `se
 
 | Condition | What changes | Macro-F1 | Accuracy | Seeds | Δ vs sensorllm | 95% CI | p (boot) | p (t) |
 |---|---|---|---|---|---|---|---|---|
-| `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 90.2 ± 0.6 | 89.9 ± 0.6 | 2 | – | – | – | – |
+| `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 90.2 ± 0.4 | 89.9 ± 0.4 | 3 | – | – | – | – |
 | `no_smry` | Remove the Mean/StdDev text | 89.0 ± 0.4 | 88.6 ± 0.4 | 2 | -1.1 | [-3.2, +1.1] | 0.290 | 0.352 |
 | `smry_only` | Only the Mean/StdDev text, no sensor tokens | 45.4 ± 9.1 | 53.1 ± 6.7 | 2 | -44.8 | [-47.1, -42.3] | <0.001 | 0.096 |
 | `llm_random` | Same LLM architecture, random weights | 88.2 ± 0.6 | 87.8 ± 0.5 | 2 | -2.0 | [-3.6, +0.1] | 0.057 | 0.250 |
@@ -31,7 +31,7 @@ Per-class F1 (uci · llama-3b):
 
 | Condition | walking | walking upstairs | walking downstairs | sitting | standing | lying |
 |---|---|---|---|---|---|---|
-| `sensorllm` | 95.4 | 93.9 | 96.5 | 80.4 | 88.3 | 86.4 |
+| `sensorllm` | 95.7 | 93.9 | 96.4 | 79.9 | 86.1 | 89.0 |
 | `no_smry` | 97.5 | 97.1 | 97.2 | 75.3 | 81.5 | 85.5 |
 | `smry_only` | 42.3 | 49.6 | 0.0 | 38.4 | 63.2 | 78.8 |
 | `llm_random` | 96.7 | 95.2 | 96.4 | 74.0 | 81.3 | 85.4 |
@@ -83,9 +83,10 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | `uci/llama-3b/no_stage1/seed1` | 84.58 | 84.22 | 84.24 | 2 | 92.7 | 12,650,502 |
 | `uci/llama-3b/sensorllm/seed0` | 89.76 | 89.51 | 91.36 | 2 | 93.4 | 12,650,502 |
 | `uci/llama-3b/sensorllm/seed1` | 90.55 | 90.30 | 90.50 | 2 | 92.3 | 12,650,502 |
+| `uci/llama-3b/sensorllm/seed2` | 90.22 | 89.92 | 88.61 | 2 | 92.5 | 12,650,502 |
 | `uci/llama-3b/smry_only/seed0` | 51.82 | 57.89 | 51.74 | 2 | 6.8 | 24,582 |
 | `uci/llama-3b/smry_only/seed1` | 38.98 | 48.35 | 37.10 | 2 | 6.7 | 24,582 |
 
 ## Status
 
-16 finished runs. 56 of 72 jobs in the full config are not finished yet.
+17 finished runs. 55 of 72 jobs in the full config are not finished yet.
