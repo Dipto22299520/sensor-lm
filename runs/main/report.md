@@ -12,7 +12,7 @@ Config: `matrix_main.yaml` · encoder `chronos-large` · reference condition `se
 |---|---|---|---|---|---|---|---|---|
 | `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 90.2 ± 0.4 | 89.9 ± 0.4 | 3 | – | – | – | – |
 | `no_smry` | Remove the Mean/StdDev text | 89.0 ± 0.3 | 88.5 ± 0.3 | 3 | -1.2 | [-3.7, +1.5] | 0.364 | 0.099 |
-| `smry_only` | Only the Mean/StdDev text, no sensor tokens | 45.4 ± 9.1 | 53.1 ± 6.7 | 2 | -44.8 | [-47.1, -42.3] | <0.001 | 0.096 |
+| `smry_only` | Only the Mean/StdDev text, no sensor tokens | 43.7 ± 7.0 | 51.3 ± 5.7 | 3 | -46.4 | [-48.3, -44.6] | <0.001 | 0.008 |
 | `llm_random` | Same LLM architecture, random weights | 88.2 ± 0.6 | 87.8 ± 0.5 | 2 | -2.0 | [-3.6, +0.1] | 0.057 | 0.250 |
 | `no_stage1` | Skip stage-1 alignment | 86.5 ± 2.6 | 86.3 ± 2.9 | 2 | -3.7 | [-5.5, -2.1] | <0.001 | 0.350 |
 | `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 89.0 ± 0.7 | 88.7 ± 0.7 | 2 | -1.1 | [-2.7, +0.4] | 0.168 | 0.429 |
@@ -22,7 +22,7 @@ Config: `matrix_main.yaml` · encoder `chronos-large` · reference condition `se
 Key comparisons:
 
 - `no_smry` − `sensorllm`: **-1.2** macro-F1 (95% CI -3.7 to +1.5, 3 seed(s), 9 test subjects, bootstrap over subjects)
-- `smry_only` − `sensorllm`: **-44.8** macro-F1 (95% CI -47.1 to -42.3, 2 seed(s), 9 test subjects, bootstrap over subjects)
+- `smry_only` − `sensorllm`: **-46.4** macro-F1 (95% CI -48.3 to -44.6, 3 seed(s), 9 test subjects, bootstrap over subjects)
 - `llm_random` − `sensorllm`: **-2.0** macro-F1 (95% CI -3.6 to +0.1, 2 seed(s), 9 test subjects, bootstrap over subjects)
 - `no_stage1` − `sensorllm`: **-3.7** macro-F1 (95% CI -5.5 to -2.1, 2 seed(s), 9 test subjects, bootstrap over subjects)
 - `chronos_mlp_stats` − `sensorllm`: **+0.6** macro-F1 (95% CI -1.7 to +2.5, 2 seed(s), 9 test subjects, bootstrap over subjects)
@@ -33,7 +33,7 @@ Per-class F1 (uci · llama-3b):
 |---|---|---|---|---|---|---|
 | `sensorllm` | 95.7 | 93.9 | 96.4 | 79.9 | 86.1 | 89.0 |
 | `no_smry` | 97.8 | 97.3 | 97.4 | 74.6 | 81.8 | 84.9 |
-| `smry_only` | 42.3 | 49.6 | 0.0 | 38.4 | 63.2 | 78.8 |
+| `smry_only` | 28.2 | 50.8 | 3.3 | 42.2 | 58.7 | 79.2 |
 | `llm_random` | 96.7 | 95.2 | 96.4 | 74.0 | 81.3 | 85.4 |
 | `no_stage1` | 94.7 | 94.4 | 91.2 | 69.5 | 80.3 | 88.6 |
 | `chronos_mlp` | 95.1 | 94.1 | 96.6 | 77.9 | 83.0 | 87.5 |
@@ -87,7 +87,8 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | `uci/llama-3b/sensorllm/seed2` | 90.22 | 89.92 | 88.61 | 2 | 92.5 | 12,650,502 |
 | `uci/llama-3b/smry_only/seed0` | 51.82 | 57.89 | 51.74 | 2 | 6.8 | 24,582 |
 | `uci/llama-3b/smry_only/seed1` | 38.98 | 48.35 | 37.10 | 2 | 6.7 | 24,582 |
+| `uci/llama-3b/smry_only/seed2` | 40.38 | 47.61 | 40.27 | 1 | 6.8 | 24,582 |
 
 ## Status
 
-18 finished runs. 54 of 72 jobs in the full config are not finished yet.
+19 finished runs. 53 of 72 jobs in the full config are not finished yet.
