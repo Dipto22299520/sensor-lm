@@ -1,0 +1,50 @@
+{
+  "job": "uci/llama-3b/stage1/pretrained/seed1",
+  "best_val_lm_loss": 0.2695253607816994,
+  "best_epoch": 1,
+  "history": [
+    {
+      "tag": "stage1 uci/llama-3b/stage1/pretrained/seed1",
+      "epoch": 0,
+      "val_score": -0.2904566735960543,
+      "val_lm_loss": 0.2904566735960543,
+      "improved": true,
+      "epoch_minutes": 6.65
+    },
+    {
+      "tag": "stage1 uci/llama-3b/stage1/pretrained/seed1",
+      "epoch": 1,
+      "val_score": -0.2695253607816994,
+      "val_lm_loss": 0.2695253607816994,
+      "improved": true,
+      "epoch_minutes": 6.68
+    }
+  ],
+  "example_input": "The following motion sensor data come from a smartphone worn on the waist (accelerometer in g, gyroscope in rad/s), sampled at 50 Hz for 2.56 seconds.\nx-axis gyroscope: <gyro_x_start>[129 sensor tokens]<gyro_x_end>\nQuestion: Describe the trends in the x-axis gyroscope data.\nAnswer: The x-axis gyroscope signal covers 2.56 seconds. It starts at 0.04 and ends at -0.24, with a minimum of -0.24 and a maximum of 0.30. From 0.00 to 1.48 seconds it moves downward from 0.04 to -0.07; from 1.48 to 2.22 seconds it moves upward from -0.07 to 0.27; from 2.22 to 2.56 seconds it moves downward from 0.27 to -0.22. There are 2 trend changes, and the overall trend is downward.",
+  "minutes": 13.42,
+  "config": {
+    "epochs": 2,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1.0,
+    "max_answer_tokens": 160,
+    "max_trend_segments": 6,
+    "eval_max_samples": 512,
+    "eval_batch_size": 16,
+    "gradient_checkpointing": true,
+    "online_encoder": [
+      "pamap2"
+    ],
+    "preload_cache": false,
+    "num_workers": 2,
+    "log_every": 20,
+    "max_train_windows": null
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  }
+}
