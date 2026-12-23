@@ -65,10 +65,68 @@ Answer:
 
 Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 
+## mhealth
+
+### mhealth · llama-3b
+
+| Condition | What changes | Macro-F1 | Accuracy | Seeds | Δ vs sensorllm | 95% CI | p (boot) | p (t) |
+|---|---|---|---|---|---|---|---|---|
+| `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 82.2 | 82.1 | 1 | – | – | – | – |
+
+Per-class F1 (mhealth · llama-3b):
+
+| Condition | standing still | sitting and relaxing | lying down | walking | climbing stairs | waist bends forward | frontal elevation of arms | knees bending | cycling | jogging | running | jumping front and back |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `sensorllm` | 57.0 | 15.6 | 41.5 | 100.0 | 94.3 | 97.6 | 100.0 | 92.5 | 100.0 | 94.1 | 94.3 | 100.0 |
+
+Example `sensorllm` input (mhealth, first test window):
+
+```
+The following motion sensor data come from sensors on the chest, left ankle and right lower arm (accelerometer in m/s^2, gyroscope in deg/s), sampled at 50 Hz for 2.00 seconds.
+chest x-axis accelerometer: <chest_acc_x_start>[101 sensor tokens]<chest_acc_x_end>
+chest y-axis accelerometer: <chest_acc_y_start>[101 sensor tokens]<chest_acc_y_end>
+chest z-axis accelerometer: <chest_acc_z_start>[101 sensor tokens]<chest_acc_z_end>
+left-ankle x-axis accelerometer: <ankle_acc_x_start>[101 sensor tokens]<ankle_acc_x_end>
+left-ankle y-axis accelerometer: <ankle_acc_y_start>[101 sensor tokens]<ankle_acc_y_end>
+left-ankle z-axis accelerometer: <ankle_acc_z_start>[101 sensor tokens]<ankle_acc_z_end>
+left-ankle x-axis gyroscope: <ankle_gyro_x_start>[101 sensor tokens]<ankle_gyro_x_end>
+left-ankle y-axis gyroscope: <ankle_gyro_y_start>[101 sensor tokens]<ankle_gyro_y_end>
+left-ankle z-axis gyroscope: <ankle_gyro_z_start>[101 sensor tokens]<ankle_gyro_z_end>
+right-arm x-axis accelerometer: <arm_acc_x_start>[101 sensor tokens]<arm_acc_x_end>
+right-arm y-axis accelerometer: <arm_acc_y_start>[101 sensor tokens]<arm_acc_y_end>
+right-arm z-axis accelerometer: <arm_acc_z_start>[101 sensor tokens]<arm_acc_z_end>
+right-arm x-axis gyroscope: <arm_gyro_x_start>[101 sensor tokens]<arm_gyro_x_end>
+right-arm y-axis gyroscope: <arm_gyro_y_start>[101 sensor tokens]<arm_gyro_y_end>
+right-arm z-axis gyroscope: <arm_gyro_z_start>[101 sensor tokens]<arm_gyro_z_end>
+Statistics for each channel:
+chest x-axis accelerometer: Mean=-9.599, StdDev=0.137
+chest y-axis accelerometer: Mean=-1.858, StdDev=0.121
+chest z-axis accelerometer: Mean=-0.074, StdDev=0.144
+left-ankle x-axis accelerometer: Mean=0.802, StdDev=0.092
+left-ankle y-axis accelerometer: Mean=-9.849, StdDev=0.095
+left-ankle z-axis accelerometer: Mean=0.987, StdDev=0.083
+left-ankle x-axis gyroscope: Mean=-0.572, StdDev=0.008
+left-ankle y-axis gyroscope: Mean=-0.768, StdDev=0.007
+left-ankle z-axis gyroscope: Mean=0.354, StdDev=0.007
+right-arm x-axis accelerometer: Mean=-2.812, StdDev=0.131
+right-arm y-axis accelerometer: Mean=-9.263, StdDev=0.123
+right-arm z-axis accelerometer: Mean=1.133, StdDev=0.110
+right-arm x-axis gyroscope: Mean=-0.804, StdDev=0.006
+right-arm y-axis gyroscope: Mean=-0.703, StdDev=0.008
+right-arm z-axis gyroscope: Mean=-0.167, StdDev=0.009
+Question: Which activity is the person performing? Options: standing still, sitting and relaxing, lying down, walking, climbing stairs, waist bends forward, frontal elevation of arms, knees bending, cycling, jogging, running, jumping front and back.
+Answer:
+```
+
+**ASSUMED fields for mhealth** (check against the paper appendix): window, stride, test_subjects
+
+Data: 6684 windows, 15 channels, window 100 samples at 50 Hz.
+
 ## Runs
 
 | Run | Test F1 | Acc | Val F1 | Best epoch | Minutes | Trainable params |
 |---|---|---|---|---|---|---|
+| `mhealth/llama-3b/sensorllm/seed0` | 82.23 | 82.14 | 85.48 | 2 | 204.1 | 12,724,236 |
 | `uci/_nollm/chronos_mlp/seed0` | 89.53 | 89.18 | 91.66 | 18 | 0.1 | 3,411,974 |
 | `uci/_nollm/chronos_mlp/seed1` | 88.56 | 88.23 | 91.66 | 13 | 0.0 | 3,411,974 |
 | `uci/_nollm/chronos_mlp/seed2` | 89.37 | 89.07 | 90.91 | 13 | 0.0 | 3,411,974 |
@@ -96,4 +154,4 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 
 ## Status
 
-24 finished runs. 48 of 72 jobs in the full config are not finished yet.
+25 finished runs. 47 of 72 jobs in the full config are not finished yet.

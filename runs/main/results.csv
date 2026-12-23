@@ -1,4 +1,5 @@
 job,dataset,llm,condition,seed,macro_f1,accuracy,val_macro_f1,best_epoch,minutes,trainable_params
+mhealth/llama-3b/sensorllm/seed0,mhealth,llama-3b,sensorllm,0,82.22942684261135,82.14016578749057,85.47690518439337,2,204.14,12724236
 uci/_nollm/chronos_mlp/seed0,uci,_nollm,chronos_mlp,0,89.53257779830322,89.17543264336614,91.65911487319941,18,0.07,3411974
 uci/_nollm/chronos_mlp/seed1,uci,_nollm,chronos_mlp,1,88.55537152717149,88.22531387852052,91.65850701849854,13,0.04,3411974
 uci/_nollm/chronos_mlp/seed2,uci,_nollm,chronos_mlp,2,89.36625472040924,89.07363420427554,90.91086676025033,13,0.04,3411974
