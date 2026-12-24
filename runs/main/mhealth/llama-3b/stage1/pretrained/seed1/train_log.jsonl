@@ -1,0 +1,16 @@
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 0, "step": 20, "loss": 1.0240709081292152, "lr": 0.0009957224306869053, "batch": "80/589", "epoch_eta_min": 4.8}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 0, "step": 40, "loss": 0.6365846872329712, "lr": 0.0009698463103929542, "batch": "160/589", "epoch_eta_min": 3.6}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 0, "step": 60, "loss": 0.48293692618608475, "lr": 0.0009216957229064429, "batch": "240/589", "epoch_eta_min": 2.8}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 0, "step": 80, "loss": 0.4301612261682749, "lr": 0.0008535533905932737, "batch": "320/589", "epoch_eta_min": 2.1}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 0, "step": 100, "loss": 0.4293623212724924, "lr": 0.000768649804173412, "batch": "400/589", "epoch_eta_min": 1.5}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 0, "step": 120, "loss": 0.40655820816755295, "lr": 0.0006710100716628344, "batch": "480/589", "epoch_eta_min": 0.8}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 0, "step": 140, "loss": 0.40364191941916944, "lr": 0.000565263096110026, "batch": "560/589", "epoch_eta_min": 0.2}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 0, "val_score": -0.3919514836743474, "val_lm_loss": 0.3919514836743474, "improved": true, "epoch_minutes": 4.9}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 1, "step": 160, "loss": 0.3854978245993455, "lr": 0.00045642212862617086, "batch": "48/589", "epoch_eta_min": 6.2}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 1, "step": 180, "loss": 0.3852269444614649, "lr": 0.0003496471002478635, "batch": "128/589", "epoch_eta_min": 4.3}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 1, "step": 200, "loss": 0.3826022744178772, "lr": 0.0002500000000000001, "batch": "208/589", "epoch_eta_min": 3.4}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 1, "step": 220, "loss": 0.3839480236172676, "lr": 0.0001622048961921699, "batch": "288/589", "epoch_eta_min": 2.6}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 1, "step": 240, "loss": 0.38207048922777176, "lr": 9.042397785550405e-05, "batch": "368/589", "epoch_eta_min": 1.9}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 1, "step": 260, "loss": 0.37085406817495825, "lr": 3.806023374435663e-05, "batch": "448/589", "epoch_eta_min": 1.2}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 1, "step": 280, "loss": 0.367505519464612, "lr": 7.59612349389599e-06, "batch": "528/589", "epoch_eta_min": 0.5}
+{"tag": "stage1 mhealth/llama-3b/stage1/pretrained/seed1", "epoch": 1, "val_score": -0.3675131518393755, "val_lm_loss": 0.3675131518393755, "improved": true, "epoch_minutes": 5.34}
