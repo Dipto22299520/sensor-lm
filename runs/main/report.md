@@ -74,11 +74,13 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 82.2 | 82.1 | 1 | – | – | – | – |
 | `no_smry` | Remove the Mean/StdDev text | 86.9 | 86.7 | 1 | +4.6 | [+3.1, +6.3] | <0.001 | – |
 | `smry_only` | Only the Mean/StdDev text, no sensor tokens | 21.4 | 33.6 | 1 | -60.8 | [-62.8, -58.7] | <0.001 | – |
+| `llm_random` | Same LLM architecture, random weights | 92.3 | 91.7 | 1 | +10.1 | [+8.2, +12.0] | <0.001 | – |
 
 Key comparisons:
 
 - `no_smry` − `sensorllm`: **+4.6** macro-F1 (95% CI +3.1 to +6.3, 1 seed(s), 2 test subjects, bootstrap over windows)
 - `smry_only` − `sensorllm`: **-60.8** macro-F1 (95% CI -62.8 to -58.7, 1 seed(s), 2 test subjects, bootstrap over windows)
+- `llm_random` − `sensorllm`: **+10.1** macro-F1 (95% CI +8.2 to +12.0, 1 seed(s), 2 test subjects, bootstrap over windows)
 
 Per-class F1 (mhealth · llama-3b):
 
@@ -87,6 +89,7 @@ Per-class F1 (mhealth · llama-3b):
 | `sensorllm` | 57.0 | 15.6 | 41.5 | 100.0 | 94.3 | 97.6 | 100.0 | 92.5 | 100.0 | 94.1 | 94.3 | 100.0 |
 | `no_smry` | 63.8 | 32.9 | 54.5 | 100.0 | 98.7 | 97.6 | 100.0 | 96.5 | 100.0 | 99.6 | 100.0 | 98.7 |
 | `smry_only` | 12.5 | 0.0 | 37.4 | 0.0 | 56.8 | 50.0 | 1.8 | 0.0 | 50.0 | 48.1 | 0.0 | 0.0 |
+| `llm_random` | 79.6 | 57.3 | 72.3 | 100.0 | 100.0 | 99.5 | 100.0 | 99.6 | 100.0 | 99.6 | 99.6 | 100.0 |
 
 Example `sensorllm` input (mhealth, first test window):
 
@@ -135,6 +138,7 @@ Data: 6684 windows, 15 channels, window 100 samples at 50 Hz.
 
 | Run | Test F1 | Acc | Val F1 | Best epoch | Minutes | Trainable params |
 |---|---|---|---|---|---|---|
+| `mhealth/llama-3b/llm_random/seed0` | 92.29 | 91.71 | 93.41 | 2 | 203.2 | 12,724,236 |
 | `mhealth/llama-3b/no_smry/seed0` | 86.86 | 86.66 | 89.48 | 2 | 158.4 | 12,724,236 |
 | `mhealth/llama-3b/sensorllm/seed0` | 82.23 | 82.14 | 85.48 | 2 | 204.1 | 12,724,236 |
 | `mhealth/llama-3b/smry_only/seed0` | 21.39 | 33.61 | 12.54 | 2 | 8.7 | 43,020 |
@@ -165,4 +169,4 @@ Data: 6684 windows, 15 channels, window 100 samples at 50 Hz.
 
 ## Status
 
-27 finished runs. 45 of 72 jobs in the full config are not finished yet.
+28 finished runs. 44 of 72 jobs in the full config are not finished yet.

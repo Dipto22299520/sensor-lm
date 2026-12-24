@@ -1,4 +1,5 @@
 job,dataset,llm,condition,seed,macro_f1,accuracy,val_macro_f1,best_epoch,minutes,trainable_params
+mhealth/llama-3b/llm_random/seed0,mhealth,llama-3b,llm_random,0,92.28530079180972,91.7106254709872,93.41161798459042,2,203.16,12724236
 mhealth/llama-3b/no_smry/seed0,mhealth,llama-3b,no_smry,0,86.86421738671682,86.66164280331574,89.47638494558606,2,158.45,12724236
 mhealth/llama-3b/sensorllm/seed0,mhealth,llama-3b,sensorllm,0,82.22942684261135,82.14016578749057,85.47690518439337,2,204.14,12724236
 mhealth/llama-3b/smry_only/seed0,mhealth,llama-3b,smry_only,0,21.390733909580913,33.60964581763376,12.538193226900733,2,8.67,43020
