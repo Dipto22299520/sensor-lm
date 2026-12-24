@@ -1,0 +1,359 @@
+{
+  "job": "mhealth/llama-3b/smry_only/seed0",
+  "dataset": "mhealth",
+  "llm": "llama-3b",
+  "condition": "smry_only",
+  "seed": 0,
+  "accuracy": 33.60964581763376,
+  "macro_f1": 21.390733909580913,
+  "weighted_f1": 22.59580920254596,
+  "per_class_f1": {
+    "standing still": 12.5,
+    "sitting and relaxing": 0.0,
+    "lying down": 37.441497659906396,
+    "walking": 0.0,
+    "climbing stairs": 56.849315068493155,
+    "waist bends forward": 50.0,
+    "frontal elevation of arms": 1.8018018018018018,
+    "knees bending": 0.0,
+    "cycling": 50.0,
+    "jogging": 48.09619238476954,
+    "running": 0.0,
+    "jumping front and back": 0.0
+  },
+  "support": {
+    "standing still": 120,
+    "sitting and relaxing": 120,
+    "lying down": 120,
+    "walking": 120,
+    "climbing stairs": 120,
+    "waist bends forward": 104,
+    "frontal elevation of arms": 110,
+    "knees bending": 114,
+    "cycling": 120,
+    "jogging": 120,
+    "running": 120,
+    "jumping front and back": 39
+  },
+  "confusion": [
+    [
+      9,
+      0,
+      111,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      0,
+      117,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      120,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      8,
+      0,
+      51,
+      44,
+      0,
+      1,
+      0,
+      16,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      2,
+      0,
+      83,
+      5,
+      0,
+      0,
+      0,
+      30,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      14,
+      73,
+      0,
+      0,
+      0,
+      17,
+      0,
+      0
+    ],
+    [
+      12,
+      0,
+      97,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      7,
+      0,
+      19,
+      50,
+      0,
+      0,
+      0,
+      38,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      59,
+      0,
+      5,
+      15,
+      0,
+      1,
+      40,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      120,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      119,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      39,
+      0,
+      0
+    ]
+  ],
+  "val_macro_f1": 12.538193226900733,
+  "best_epoch": 2,
+  "history": [
+    {
+      "tag": "mhealth/llama-3b/smry_only/seed0",
+      "epoch": 0,
+      "val_score": 10.311157339067467,
+      "val_macro_f1": 10.311157339067467,
+      "val_accuracy": 23.14814814814815,
+      "improved": true,
+      "epoch_minutes": 2.62
+    },
+    {
+      "tag": "mhealth/llama-3b/smry_only/seed0",
+      "epoch": 1,
+      "val_score": 3.653156761641943,
+      "val_macro_f1": 3.653156761641943,
+      "val_accuracy": 10.95679012345679,
+      "improved": false,
+      "epoch_minutes": 2.62
+    },
+    {
+      "tag": "mhealth/llama-3b/smry_only/seed0",
+      "epoch": 2,
+      "val_score": 12.538193226900733,
+      "val_macro_f1": 12.538193226900733,
+      "val_accuracy": 24.537037037037038,
+      "improved": true,
+      "epoch_minutes": 2.62
+    }
+  ],
+  "n_train": 4709,
+  "n_val": 648,
+  "n_test": 1327,
+  "trainable_params": 43020,
+  "tokens_per_channel": 0,
+  "encoder_dim": 0,
+  "example_input": "The following motion sensor data come from sensors on the chest, left ankle and right lower arm (accelerometer in m/s^2, gyroscope in deg/s), sampled at 50 Hz for 2.00 seconds.\nStatistics for each channel:\nchest x-axis accelerometer: Mean=-9.599, StdDev=0.137\nchest y-axis accelerometer: Mean=-1.858, StdDev=0.121\nchest z-axis accelerometer: Mean=-0.074, StdDev=0.144\nleft-ankle x-axis accelerometer: Mean=0.802, StdDev=0.092\nleft-ankle y-axis accelerometer: Mean=-9.849, StdDev=0.095\nleft-ankle z-axis accelerometer: Mean=0.987, StdDev=0.083\nleft-ankle x-axis gyroscope: Mean=-0.572, StdDev=0.008\nleft-ankle y-axis gyroscope: Mean=-0.768, StdDev=0.007\nleft-ankle z-axis gyroscope: Mean=0.354, StdDev=0.007\nright-arm x-axis accelerometer: Mean=-2.812, StdDev=0.131\nright-arm y-axis accelerometer: Mean=-9.263, StdDev=0.123\nright-arm z-axis accelerometer: Mean=1.133, StdDev=0.110\nright-arm x-axis gyroscope: Mean=-0.804, StdDev=0.006\nright-arm y-axis gyroscope: Mean=-0.703, StdDev=0.008\nright-arm z-axis gyroscope: Mean=-0.167, StdDev=0.009\nQuestion: Which activity is the person performing? Options: standing still, sitting and relaxing, lying down, walking, climbing stairs, waist bends forward, frontal elevation of arms, knees bending, cycling, jogging, running, jumping front and back.\nAnswer:",
+  "minutes": 8.67,
+  "config": {
+    "name": "main",
+    "out_dir": "runs/main",
+    "data_root": "data",
+    "datasets_file": "configs/datasets.yaml",
+    "models_file": "configs/models.yaml",
+    "encoder": "chronos-large",
+    "datasets": [
+      "uci",
+      "mhealth",
+      "pamap2"
+    ],
+    "llms": [
+      "llama-3b"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "conditions": [
+      "sensorllm",
+      "no_smry",
+      "smry_only",
+      "llm_random",
+      "no_stage1",
+      "chronos_mlp",
+      "chronos_mlp_stats",
+      "stats_only"
+    ],
+    "reference": "sensorllm",
+    "llm_dtype": "bfloat16",
+    "encoder_dtype": "bfloat16",
+    "stage1": {
+      "epochs": 2,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "max_answer_tokens": 160,
+      "max_trend_segments": 6,
+      "eval_max_samples": 512,
+      "eval_batch_size": 16,
+      "gradient_checkpointing": true,
+      "online_encoder": [
+        "pamap2"
+      ],
+      "preload_cache": false,
+      "num_workers": 2,
+      "log_every": 20,
+      "max_train_windows": null
+    },
+    "stage2": {
+      "epochs": 3,
+      "batch_size": 4,
+      "grad_accum": 8,
+      "lr": 0.0005,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "pool": "last",
+      "head_norm": true,
+      "train_llm": "frozen",
+      "lora": {
+        "r": 16,
+        "alpha": 32,
+        "dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ]
+      },
+      "eval_batch_size": 8,
+      "gradient_checkpointing": true,
+      "online_encoder": [
+        "pamap2"
+      ],
+      "preload_cache": false,
+      "num_workers": 2,
+      "log_every": 20,
+      "max_train_windows": null
+    },
+    "mlp": {
+      "hidden": [
+        512,
+        512
+      ],
+      "dropout": 0.1,
+      "epochs": 200,
+      "batch_size": 256,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 20
+    },
+    "_path": "configs\\matrix_main.yaml"
+  },
+  "condition_spec": {
+    "kind": "llm",
+    "sensor": false,
+    "stats": "real",
+    "llm_init": "pretrained",
+    "stage1": false,
+    "help": "Only the Mean/StdDev text, no sensor tokens"
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  }
+}
