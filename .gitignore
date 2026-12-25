@@ -13,6 +13,9 @@ runs/main/_logs/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.venv/
+venv/
+*.log
 .vscode/
 .idea/
 .claude/
