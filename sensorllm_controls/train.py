@@ -294,7 +294,7 @@ def predict(model, loader, device, getter):
 
 
 def stage1_path(cfg, ds, llm, init, seed) -> Path:
-    return Path(cfg["out_dir"]) / ds / llm / "stage1" / init / f"seed{seed}"
+    return Path(cfg.get("stage1_out_dir") or cfg["out_dir"]) / ds / llm / "stage1" / init / f"seed{seed}"
 
 
 def run_stage1(job, cfg, device):

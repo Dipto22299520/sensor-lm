@@ -1,0 +1,43 @@
+# Longer stage-2 training check. Changes ONE thing vs matrix_main.yaml: stage2.epochs 3 -> 8.
+# Why: in runs/main almost every LLM run picked its last epoch (epoch 3 of 3) with validation
+# F1 still rising, so the LLM conditions may be undertrained relative to the MLP baselines.
+# Stage 1 is reused from runs/main (same checkpoints), so only stage 2 is retrained.
+# Report: python scripts/analyze.py configs/matrix_long.yaml  ->  runs/long/report.md
+
+name: long
+out_dir: runs/long
+stage1_out_dir: runs/main   # reuse the finished stage-1 checkpoints
+data_root: data
+encoder: chronos-large
+
+datasets: [uci]
+llms: [llama-3b]
+seeds: [0]
+conditions: [sensorllm, no_smry, llm_random]
+reference: sensorllm
+
+llm_dtype: bfloat16
+encoder_dtype: bfloat16
+
+stage1:          # not run here (reused), kept identical to matrix_main.yaml
+  epochs: 2
+  batch_size: 8
+  grad_accum: 4
+  lr: 1.0e-3
+  online_encoder: [pamap2]
+
+stage2:
+  epochs: 8                # THE CHANGE (matrix_main.yaml: 3)
+  batch_size: 4
+  grad_accum: 8
+  lr: 5.0e-4
+  weight_decay: 0.0
+  warmup_ratio: 0.03
+  pool: last
+  head_norm: true
+  train_llm: frozen
+  eval_batch_size: 8
+  gradient_checkpointing: true
+  online_encoder: [pamap2]
+  preload_cache: false
+  num_workers: 2

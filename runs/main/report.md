@@ -142,8 +142,6 @@ Answer:
 
 **ASSUMED fields for mhealth** (check against the paper appendix): window, stride, test_subjects
 
-Data: 6684 windows, 15 channels, window 100 samples at 50 Hz.
-
 ## Runs
 
 | Run | Test F1 | Acc | Val F1 | Best epoch | Minutes | Trainable params |

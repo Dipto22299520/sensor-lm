@@ -40,6 +40,7 @@ CONDITIONS = {
 DEFAULTS = {
     "name": "main",
     "out_dir": "runs/main",
+    "stage1_out_dir": None,  # None = out_dir; set to reuse stage-1 checkpoints of another matrix
     "data_root": "data",
     "datasets_file": "configs/datasets.yaml",
     "models_file": "configs/models.yaml",

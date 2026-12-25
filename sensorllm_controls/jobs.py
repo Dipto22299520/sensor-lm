@@ -42,6 +42,7 @@ def expand_jobs(cfg, datasets=None, llms=None, seeds=None, only=None) -> list:
     conds = list(only or cfg["conditions"])
     validate(cfg, datasets, llms, conds)
     out = Path(cfg["out_dir"])
+    s1_out = Path(cfg.get("stage1_out_dir") or cfg["out_dir"])  # reuse another matrix's stage 1
     jobs = {}
     for ds in datasets:
         for seed in seeds:
@@ -56,7 +57,7 @@ def expand_jobs(cfg, datasets=None, llms=None, seeds=None, only=None) -> list:
                     if c["stage1"]:
                         sid = f"{ds}/{llm}/stage1/{c['llm_init']}/seed{seed}"
                         jobs.setdefault(sid, Job(sid, "stage1", ds, llm, "stage1", seed, c["llm_init"],
-                                                 str(out / sid)))
+                                                 str(s1_out / sid)))
                         deps = [sid]
                     jid = f"{ds}/{llm}/{cond}/seed{seed}"
                     jobs.setdefault(jid, Job(jid, "llm", ds, llm, cond, seed, c["llm_init"], str(out / jid), deps))
