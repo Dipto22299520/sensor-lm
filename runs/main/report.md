@@ -73,7 +73,7 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 |---|---|---|---|---|---|---|---|---|
 | `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 90.2 ± 8.6 | 89.9 ± 8.6 | 3 | – | – | – | – |
 | `no_smry` | Remove the Mean/StdDev text | 86.9 ± 0.6 | 86.2 ± 0.6 | 3 | -3.3 | [-4.4, -2.2] | <0.001 | 0.586 |
-| `smry_only` | Only the Mean/StdDev text, no sensor tokens | 26.8 ± 7.7 | 36.0 ± 3.4 | 2 | -58.8 | [-60.6, -57.0] | <0.001 | 0.022 |
+| `smry_only` | Only the Mean/StdDev text, no sensor tokens | 25.6 ± 5.8 | 35.5 ± 2.6 | 3 | -64.5 | [-65.8, -63.2] | <0.001 | 0.008 |
 | `llm_random` | Same LLM architecture, random weights | 92.1 ± 0.3 | 91.4 ± 0.4 | 2 | +6.4 | [+5.3, +7.6] | <0.001 | 0.328 |
 | `no_stage1` | Skip stage-1 alignment | 91.4 ± 1.9 | 91.4 ± 1.3 | 2 | +5.8 | [+4.5, +7.0] | <0.001 | 0.216 |
 | `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 90.1 ± 0.1 | 89.2 ± 0.1 | 2 | +4.4 | [+3.1, +5.8] | <0.001 | 0.411 |
@@ -83,7 +83,7 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 Key comparisons:
 
 - `no_smry` − `sensorllm`: **-3.3** macro-F1 (95% CI -4.4 to -2.2, 3 seed(s), 2 test subjects, bootstrap over windows)
-- `smry_only` − `sensorllm`: **-58.8** macro-F1 (95% CI -60.6 to -57.0, 2 seed(s), 2 test subjects, bootstrap over windows)
+- `smry_only` − `sensorllm`: **-64.5** macro-F1 (95% CI -65.8 to -63.2, 3 seed(s), 2 test subjects, bootstrap over windows)
 - `llm_random` − `sensorllm`: **+6.4** macro-F1 (95% CI +5.3 to +7.6, 2 seed(s), 2 test subjects, bootstrap over windows)
 - `no_stage1` − `sensorllm`: **+5.8** macro-F1 (95% CI +4.5 to +7.0, 2 seed(s), 2 test subjects, bootstrap over windows)
 - `chronos_mlp_stats` − `sensorllm`: **+7.0** macro-F1 (95% CI +5.7 to +8.3, 2 seed(s), 2 test subjects, bootstrap over windows)
@@ -94,7 +94,7 @@ Per-class F1 (mhealth · llama-3b):
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
 | `sensorllm` | 73.8 | 59.9 | 65.5 | 99.9 | 96.4 | 98.7 | 99.7 | 95.2 | 100.0 | 96.3 | 96.5 | 100.0 |
 | `no_smry` | 61.1 | 40.5 | 49.3 | 100.0 | 99.0 | 98.3 | 100.0 | 97.4 | 100.0 | 98.4 | 98.7 | 99.6 |
-| `smry_only` | 9.8 | 19.7 | 52.4 | 15.9 | 28.4 | 49.6 | 6.0 | 7.8 | 55.1 | 53.4 | 23.8 | 0.0 |
+| `smry_only` | 6.5 | 27.1 | 56.8 | 28.2 | 22.6 | 33.1 | 4.0 | 5.2 | 60.5 | 35.6 | 27.8 | 0.0 |
 | `llm_random` | 76.3 | 59.6 | 70.6 | 100.0 | 100.0 | 99.8 | 100.0 | 99.8 | 100.0 | 99.4 | 99.4 | 100.0 |
 | `no_stage1` | 77.1 | 53.0 | 91.7 | 100.0 | 98.3 | 96.7 | 100.0 | 95.2 | 100.0 | 92.0 | 93.7 | 99.4 |
 | `chronos_mlp` | 63.5 | 56.5 | 62.3 | 100.0 | 100.0 | 99.3 | 100.0 | 99.3 | 100.0 | 100.0 | 100.0 | 100.0 |
@@ -166,6 +166,7 @@ Data: 6684 windows, 15 channels, window 100 samples at 50 Hz.
 | `mhealth/llama-3b/sensorllm/seed2` | 99.22 | 99.17 | 98.41 | 2 | 203.7 | 12,724,236 |
 | `mhealth/llama-3b/smry_only/seed0` | 21.39 | 33.61 | 12.54 | 2 | 8.7 | 43,020 |
 | `mhealth/llama-3b/smry_only/seed1` | 32.28 | 38.43 | 22.78 | 2 | 8.7 | 43,020 |
+| `mhealth/llama-3b/smry_only/seed2` | 23.22 | 34.44 | 17.18 | 2 | 8.7 | 43,020 |
 | `uci/_nollm/chronos_mlp/seed0` | 89.53 | 89.18 | 91.66 | 18 | 0.1 | 3,411,974 |
 | `uci/_nollm/chronos_mlp/seed1` | 88.56 | 88.23 | 91.66 | 13 | 0.0 | 3,411,974 |
 | `uci/_nollm/chronos_mlp/seed2` | 89.37 | 89.07 | 90.91 | 13 | 0.0 | 3,411,974 |
@@ -193,4 +194,4 @@ Data: 6684 windows, 15 channels, window 100 samples at 50 Hz.
 
 ## Status
 
-42 finished runs. 30 of 72 jobs in the full config are not finished yet.
+43 finished runs. 29 of 72 jobs in the full config are not finished yet.
