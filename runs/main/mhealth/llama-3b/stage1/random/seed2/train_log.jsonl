@@ -1,0 +1,16 @@
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 0, "step": 20, "loss": 8.179086726903915, "lr": 0.0009957224306869053, "batch": "80/589", "epoch_eta_min": 4.8}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 0, "step": 40, "loss": 5.1931374847888945, "lr": 0.0009698463103929542, "batch": "160/589", "epoch_eta_min": 3.6}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 0, "step": 60, "loss": 4.179896745085716, "lr": 0.0009216957229064429, "batch": "240/589", "epoch_eta_min": 2.8}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 0, "step": 80, "loss": 3.4798099517822267, "lr": 0.0008535533905932737, "batch": "320/589", "epoch_eta_min": 2.1}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 0, "step": 100, "loss": 3.161455664038658, "lr": 0.000768649804173412, "batch": "400/589", "epoch_eta_min": 1.5}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 0, "step": 120, "loss": 2.8728539079427717, "lr": 0.0006710100716628344, "batch": "480/589", "epoch_eta_min": 0.8}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 0, "step": 140, "loss": 2.7431520223617554, "lr": 0.000565263096110026, "batch": "560/589", "epoch_eta_min": 0.2}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 0, "val_score": -2.633373774588108, "val_lm_loss": 2.633373774588108, "improved": true, "epoch_minutes": 4.84}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 1, "step": 160, "loss": 2.5807852149009705, "lr": 0.00045642212862617086, "batch": "48/589", "epoch_eta_min": 5.7}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 1, "step": 180, "loss": 2.53042927980423, "lr": 0.0003496471002478635, "batch": "128/589", "epoch_eta_min": 4.0}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 1, "step": 200, "loss": 2.4518811225891115, "lr": 0.0002500000000000001, "batch": "208/589", "epoch_eta_min": 3.1}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 1, "step": 220, "loss": 2.4158476918935774, "lr": 0.0001622048961921699, "batch": "288/589", "epoch_eta_min": 2.4}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 1, "step": 240, "loss": 2.3733812779188157, "lr": 9.042397785550405e-05, "batch": "368/589", "epoch_eta_min": 1.7}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 1, "step": 260, "loss": 2.3515871971845628, "lr": 3.806023374435663e-05, "batch": "448/589", "epoch_eta_min": 1.1}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 1, "step": 280, "loss": 2.3465706378221514, "lr": 7.59612349389599e-06, "batch": "528/589", "epoch_eta_min": 0.5}
+{"tag": "stage1 mhealth/llama-3b/stage1/random/seed2", "epoch": 1, "val_score": -2.324650891125202, "val_lm_loss": 2.324650891125202, "improved": true, "epoch_minutes": 4.84}

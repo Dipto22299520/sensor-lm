@@ -1,0 +1,50 @@
+{
+  "job": "mhealth/llama-3b/stage1/random/seed2",
+  "best_val_lm_loss": 2.324650891125202,
+  "best_epoch": 1,
+  "history": [
+    {
+      "tag": "stage1 mhealth/llama-3b/stage1/random/seed2",
+      "epoch": 0,
+      "val_score": -2.633373774588108,
+      "val_lm_loss": 2.633373774588108,
+      "improved": true,
+      "epoch_minutes": 4.84
+    },
+    {
+      "tag": "stage1 mhealth/llama-3b/stage1/random/seed2",
+      "epoch": 1,
+      "val_score": -2.324650891125202,
+      "val_lm_loss": 2.324650891125202,
+      "improved": true,
+      "epoch_minutes": 4.84
+    }
+  ],
+  "example_input": "The following motion sensor data come from sensors on the chest, left ankle and right lower arm (accelerometer in m/s^2, gyroscope in deg/s), sampled at 50 Hz for 2.00 seconds.\nchest x-axis accelerometer: <chest_acc_x_start>[101 sensor tokens]<chest_acc_x_end>\nQuestion: Describe the trends in the chest x-axis accelerometer data.\nAnswer: The chest x-axis accelerometer signal covers 2.00 seconds. It starts at -8.95 and ends at -8.69, with a minimum of -9.39 and a maximum of -8.69. From 0.00 to 0.82 seconds it moves downward from -9.01 to -9.16; from 0.82 to 2.00 seconds it moves upward from -9.16 to -8.88. There is 1 trend change, and the overall trend is upward.",
+  "minutes": 9.73,
+  "config": {
+    "epochs": 2,
+    "batch_size": 8,
+    "grad_accum": 4,
+    "lr": 0.001,
+    "weight_decay": 0.0,
+    "warmup_ratio": 0.03,
+    "max_grad_norm": 1.0,
+    "max_answer_tokens": 160,
+    "max_trend_segments": 6,
+    "eval_max_samples": 512,
+    "eval_batch_size": 16,
+    "gradient_checkpointing": true,
+    "online_encoder": [
+      "pamap2"
+    ],
+    "preload_cache": false,
+    "num_workers": 2,
+    "log_every": 20,
+    "max_train_windows": null
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  }
+}
