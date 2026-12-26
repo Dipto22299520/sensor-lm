@@ -75,18 +75,18 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | `no_smry` | Remove the Mean/StdDev text | 87.1 ± 0.4 | 86.5 ± 0.2 | 2 | +1.5 | [+0.2, +2.8] | 0.034 | 0.714 |
 | `smry_only` | Only the Mean/StdDev text, no sensor tokens | 26.8 ± 7.7 | 36.0 ± 3.4 | 2 | -58.8 | [-60.6, -57.0] | <0.001 | 0.022 |
 | `llm_random` | Same LLM architecture, random weights | 92.1 ± 0.3 | 91.4 ± 0.4 | 2 | +6.4 | [+5.3, +7.6] | <0.001 | 0.328 |
-| `no_stage1` | Skip stage-1 alignment | 90.1 | 90.5 | 1 | +7.8 | [+6.0, +9.7] | <0.001 | – |
-| `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 90.0 | 89.1 | 1 | +7.8 | [+5.9, +9.6] | <0.001 | – |
-| `chronos_mlp_stats` | Chronos + Mean/StdDev features + MLP | 92.6 | 91.9 | 1 | +10.4 | [+8.6, +12.1] | <0.001 | – |
-| `stats_only` | Mean/StdDev features only + MLP | 99.1 | 99.1 | 1 | +16.9 | [+15.4, +18.4] | <0.001 | – |
+| `no_stage1` | Skip stage-1 alignment | 91.4 ± 1.9 | 91.4 ± 1.3 | 2 | +5.8 | [+4.5, +7.0] | <0.001 | 0.216 |
+| `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 90.1 ± 0.1 | 89.2 ± 0.1 | 2 | +4.4 | [+3.1, +5.8] | <0.001 | 0.411 |
+| `chronos_mlp_stats` | Chronos + Mean/StdDev features + MLP | 92.7 ± 0.1 | 91.9 ± 0.1 | 2 | +7.0 | [+5.7, +8.3] | <0.001 | 0.284 |
+| `stats_only` | Mean/StdDev features only + MLP | 99.1 ± 0.0 | 99.1 ± 0.0 | 2 | +13.5 | [+12.4, +14.6] | <0.001 | 0.158 |
 
 Key comparisons:
 
 - `no_smry` − `sensorllm`: **+1.5** macro-F1 (95% CI +0.2 to +2.8, 2 seed(s), 2 test subjects, bootstrap over windows)
 - `smry_only` − `sensorllm`: **-58.8** macro-F1 (95% CI -60.6 to -57.0, 2 seed(s), 2 test subjects, bootstrap over windows)
 - `llm_random` − `sensorllm`: **+6.4** macro-F1 (95% CI +5.3 to +7.6, 2 seed(s), 2 test subjects, bootstrap over windows)
-- `no_stage1` − `sensorllm`: **+7.8** macro-F1 (95% CI +6.0 to +9.7, 1 seed(s), 2 test subjects, bootstrap over windows)
-- `chronos_mlp_stats` − `sensorllm`: **+10.4** macro-F1 (95% CI +8.6 to +12.1, 1 seed(s), 2 test subjects, bootstrap over windows)
+- `no_stage1` − `sensorllm`: **+5.8** macro-F1 (95% CI +4.5 to +7.0, 2 seed(s), 2 test subjects, bootstrap over windows)
+- `chronos_mlp_stats` − `sensorllm`: **+7.0** macro-F1 (95% CI +5.7 to +8.3, 2 seed(s), 2 test subjects, bootstrap over windows)
 
 Per-class F1 (mhealth · llama-3b):
 
@@ -96,9 +96,9 @@ Per-class F1 (mhealth · llama-3b):
 | `no_smry` | 63.2 | 38.8 | 53.2 | 100.0 | 99.2 | 98.3 | 100.0 | 97.6 | 100.0 | 97.8 | 98.2 | 99.4 |
 | `smry_only` | 9.8 | 19.7 | 52.4 | 15.9 | 28.4 | 49.6 | 6.0 | 7.8 | 55.1 | 53.4 | 23.8 | 0.0 |
 | `llm_random` | 76.3 | 59.6 | 70.6 | 100.0 | 100.0 | 99.8 | 100.0 | 99.8 | 100.0 | 99.4 | 99.4 | 100.0 |
-| `no_stage1` | 87.3 | 47.1 | 83.3 | 100.0 | 98.7 | 96.7 | 100.0 | 95.6 | 100.0 | 84.1 | 87.9 | 100.0 |
-| `chronos_mlp` | 63.4 | 56.7 | 61.2 | 100.0 | 100.0 | 99.5 | 100.0 | 99.6 | 100.0 | 100.0 | 100.0 | 100.0 |
-| `chronos_mlp_stats` | 69.5 | 64.2 | 79.6 | 100.0 | 100.0 | 99.0 | 100.0 | 99.1 | 100.0 | 100.0 | 100.0 | 100.0 |
+| `no_stage1` | 77.1 | 53.0 | 91.7 | 100.0 | 98.3 | 96.7 | 100.0 | 95.2 | 100.0 | 92.0 | 93.7 | 99.4 |
+| `chronos_mlp` | 63.5 | 56.5 | 62.3 | 100.0 | 100.0 | 99.3 | 100.0 | 99.3 | 100.0 | 100.0 | 100.0 | 100.0 |
+| `chronos_mlp_stats` | 69.5 | 64.2 | 79.1 | 100.0 | 100.0 | 99.5 | 100.0 | 99.6 | 100.0 | 100.0 | 100.0 | 100.0 |
 | `stats_only` | 100.0 | 100.0 | 100.0 | 100.0 | 99.6 | 95.0 | 100.0 | 94.5 | 100.0 | 100.0 | 100.0 | 100.0 |
 
 Example `sensorllm` input (mhealth, first test window):
@@ -142,18 +142,24 @@ Answer:
 
 **ASSUMED fields for mhealth** (check against the paper appendix): window, stride, test_subjects
 
+Data: 6684 windows, 15 channels, window 100 samples at 50 Hz.
+
 ## Runs
 
 | Run | Test F1 | Acc | Val F1 | Best epoch | Minutes | Trainable params |
 |---|---|---|---|---|---|---|
 | `mhealth/_nollm/chronos_mlp/seed0` | 90.03 | 89.15 | 90.90 | 6 | 0.0 | 8,133,644 |
+| `mhealth/_nollm/chronos_mlp/seed1` | 90.14 | 89.30 | 91.25 | 24 | 0.3 | 8,133,644 |
 | `mhealth/_nollm/chronos_mlp_stats/seed0` | 92.62 | 91.86 | 93.48 | 31 | 0.0 | 8,149,004 |
+| `mhealth/_nollm/chronos_mlp_stats/seed1` | 92.70 | 92.01 | 92.36 | 44 | 0.1 | 8,149,004 |
 | `mhealth/_nollm/stats_only/seed0` | 99.09 | 99.10 | 94.03 | 29 | 0.0 | 284,684 |
+| `mhealth/_nollm/stats_only/seed1` | 99.09 | 99.10 | 95.52 | 61 | 0.0 | 284,684 |
 | `mhealth/llama-3b/llm_random/seed0` | 92.29 | 91.71 | 93.41 | 2 | 203.2 | 12,724,236 |
 | `mhealth/llama-3b/llm_random/seed1` | 91.83 | 91.11 | 96.22 | 2 | 203.7 | 12,724,236 |
 | `mhealth/llama-3b/no_smry/seed0` | 86.86 | 86.66 | 89.48 | 2 | 158.4 | 12,724,236 |
 | `mhealth/llama-3b/no_smry/seed1` | 87.42 | 86.36 | 89.60 | 2 | 158.4 | 12,724,236 |
 | `mhealth/llama-3b/no_stage1/seed0` | 90.06 | 90.50 | 79.20 | 2 | 203.8 | 12,724,236 |
+| `mhealth/llama-3b/no_stage1/seed1` | 92.78 | 92.39 | 87.55 | 2 | 73.8 | 12,724,236 |
 | `mhealth/llama-3b/sensorllm/seed0` | 82.23 | 82.14 | 85.48 | 2 | 204.1 | 12,724,236 |
 | `mhealth/llama-3b/sensorllm/seed1` | 89.04 | 88.39 | 83.02 | 2 | 203.3 | 12,724,236 |
 | `mhealth/llama-3b/smry_only/seed0` | 21.39 | 33.61 | 12.54 | 2 | 8.7 | 43,020 |
@@ -185,4 +191,4 @@ Answer:
 
 ## Status
 
-36 finished runs. 36 of 72 jobs in the full config are not finished yet.
+40 finished runs. 32 of 72 jobs in the full config are not finished yet.
