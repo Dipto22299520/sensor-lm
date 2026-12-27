@@ -1,0 +1,54 @@
+# Report: long
+
+Config: `matrix_long.yaml` · encoder `chronos-large` · reference condition `sensorllm` · macro-F1 and accuracy in %, mean ± SD over seeds.
+
+Δ = condition − reference (macro-F1 points, mean over matched seeds). CI and p (boot) come from a paired bootstrap over test **subjects** (over **windows** when a dataset has fewer than 5 test subjects: those CIs are too narrow); p (t) is a paired t-test over seeds.
+
+## uci
+
+### uci · llama-3b
+
+| Condition | What changes | Macro-F1 | Accuracy | Seeds | Δ vs sensorllm | 95% CI | p (boot) | p (t) |
+|---|---|---|---|---|---|---|---|---|
+| `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 94.7 | 94.6 | 1 | – | – | – | – |
+
+Per-class F1 (uci · llama-3b):
+
+| Condition | walking | walking upstairs | walking downstairs | sitting | standing | lying |
+|---|---|---|---|---|---|---|
+| `sensorllm` | 96.7 | 95.4 | 97.6 | 88.8 | 89.7 | 100.0 |
+
+Example `sensorllm` input (uci, first test window):
+
+```
+The following motion sensor data come from a smartphone worn on the waist (accelerometer in g, gyroscope in rad/s), sampled at 50 Hz for 2.56 seconds.
+x-axis accelerometer: <acc_x_start>[129 sensor tokens]<acc_x_end>
+y-axis accelerometer: <acc_y_start>[129 sensor tokens]<acc_y_end>
+z-axis accelerometer: <acc_z_start>[129 sensor tokens]<acc_z_end>
+x-axis gyroscope: <gyro_x_start>[129 sensor tokens]<gyro_x_end>
+y-axis gyroscope: <gyro_y_start>[129 sensor tokens]<gyro_y_end>
+z-axis gyroscope: <gyro_z_start>[129 sensor tokens]<gyro_z_end>
+Statistics for each channel:
+x-axis accelerometer: Mean=0.994, StdDev=0.020
+y-axis accelerometer: Mean=-0.268, StdDev=0.010
+z-axis accelerometer: Mean=0.139, StdDev=0.020
+x-axis gyroscope: Mean=0.152, StdDev=0.103
+y-axis gyroscope: Mean=-0.008, StdDev=0.142
+z-axis gyroscope: Mean=0.046, StdDev=0.031
+Question: Which activity is the person performing? Options: walking, walking upstairs, walking downstairs, sitting, standing, lying.
+Answer:
+```
+
+**ASSUMED fields for uci** (check against the paper appendix): channels (total_acc vs body_acc), test_subjects (official split)
+
+Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
+
+## Runs
+
+| Run | Test F1 | Acc | Val F1 | Best epoch | Minutes | Trainable params |
+|---|---|---|---|---|---|---|
+| `uci/llama-3b/sensorllm/seed0` | 94.70 | 94.64 | 95.64 | 7 | 239.4 | 12,650,502 |
+
+## Status
+
+1 finished runs. 2 of 3 jobs in the full config are not finished yet.

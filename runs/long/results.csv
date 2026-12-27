@@ -1,0 +1,2 @@
+job,dataset,llm,condition,seed,macro_f1,accuracy,val_macro_f1,best_epoch,minutes,trainable_params
+uci/llama-3b/sensorllm/seed0,uci,llama-3b,sensorllm,0,94.69757545297283,94.63861554122836,95.64413059101582,7,239.37,12650502
