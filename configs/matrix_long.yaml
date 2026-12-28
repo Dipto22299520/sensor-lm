@@ -12,8 +12,8 @@ encoder: chronos-large
 
 datasets: [uci]
 llms: [llama-3b]
-seeds: [0]
-conditions: [sensorllm, no_smry, llm_random]
+seeds: [0, 1, 2]
+conditions: [sensorllm, no_smry, llm_random, llm_random_no_smry]
 reference: sensorllm
 
 llm_dtype: bfloat16

@@ -14,6 +14,7 @@ training loop. Each condition changes exactly one thing.
 | `no_smry` | Remove the Mean/StdDev text |
 | `smry_only` | Only the Mean/StdDev text, no sensor tokens |
 | `llm_random` | Same LLM architecture, random weights |
+| `llm_random_no_smry` | Random weights and no Mean/StdDev text (compare with `no_smry`) |
 | `no_stage1` | Skip stage-1 alignment |
 | `stats_shuffled` | Mean/StdDev text from another window of the same split (not in the default list) |
 | `chronos_mlp` | No LLM: mean-pooled Chronos tokens + MLP |

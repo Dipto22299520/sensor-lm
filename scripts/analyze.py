@@ -27,7 +27,7 @@ from sensorllm_controls.jobs import expand_jobs, job_done  # noqa: E402
 from sensorllm_controls.metrics import paired_bootstrap  # noqa: E402
 from sensorllm_controls.utils import read_json  # noqa: E402
 
-KEY = ["no_smry", "smry_only", "llm_random", "no_stage1", "stats_shuffled", "chronos_mlp_stats"]
+KEY = ["no_smry", "smry_only", "llm_random", "llm_random_no_smry", "no_stage1", "stats_shuffled", "chronos_mlp_stats"]
 
 
 def fmt(vals):

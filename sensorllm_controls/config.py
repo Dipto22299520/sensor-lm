@@ -9,8 +9,8 @@ import yaml
 REPO = Path(__file__).resolve().parents[1]
 
 # ---------------------------------------------------------------------------
-# Conditions. Every LLM condition changes exactly ONE thing relative to
-# `sensorllm`; every condition uses the same frozen encoder tokens, the same
+# Conditions. Every LLM condition except `llm_random_no_smry` changes exactly ONE
+# thing relative to `sensorllm`; every condition uses the same frozen encoder tokens, the same
 # subject splits and the same training loop.
 #   sensor:   feed the Chronos sensor tokens
 #   stats:    "real" = per-channel Mean/StdDev of this window, "none", or
@@ -27,6 +27,9 @@ CONDITIONS = {
                       help="Only the Mean/StdDev text, no sensor tokens"),
     "llm_random": dict(kind="llm", sensor=True, stats="real", llm_init="random", stage1=True,
                        help="Same LLM architecture, random weights"),
+    # Two changes vs sensorllm; its one-change partners are no_smry (weights) and llm_random (text).
+    "llm_random_no_smry": dict(kind="llm", sensor=True, stats="none", llm_init="random", stage1=True,
+                               help="Random LLM weights and no Mean/StdDev text"),
     "no_stage1": dict(kind="llm", sensor=True, stats="real", llm_init="pretrained", stage1=False,
                       help="Skip stage-1 alignment"),
     "stats_shuffled": dict(kind="llm", sensor=True, stats="shuffled", llm_init="pretrained", stage1=True,
