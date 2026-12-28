@@ -62,4 +62,4 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 
 ## Status
 
-3 finished runs. 0 of 3 jobs in the full config are not finished yet.
+3 finished runs. 9 of 12 jobs in the full config are not finished yet.
