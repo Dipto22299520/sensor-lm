@@ -64,7 +64,7 @@ class ClsData(Dataset):
             if self.online:
                 item["raw"] = torch.from_numpy(np.ascontiguousarray(self.X[j]))
             else:
-                item["tokens"] = torch.from_numpy(np.ascontiguousarray(self.store.arr[j]))
+                item["tokens"] = torch.from_numpy(np.array(self.store.arr[j], order="C", copy=True))
         return item
 
 
@@ -107,7 +107,7 @@ class TrendData(Dataset):
         if self.online:
             item["raw"] = torch.from_numpy(np.ascontiguousarray(self.X[j, c:c + 1]))
         else:
-            item["tokens"] = torch.from_numpy(np.ascontiguousarray(self.store.arr[j, c:c + 1]))
+            item["tokens"] = torch.from_numpy(np.array(self.store.arr[j, c:c + 1], order="C", copy=True))
         return item
 
 
