@@ -11,12 +11,18 @@ Config: `matrix_long.yaml` · encoder `chronos-large` · reference condition `se
 | Condition | What changes | Macro-F1 | Accuracy | Seeds | Δ vs sensorllm | 95% CI | p (boot) | p (t) |
 |---|---|---|---|---|---|---|---|---|
 | `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 94.7 | 94.6 | 1 | – | – | – | – |
+| `no_smry` | Remove the Mean/StdDev text | 89.8 | 89.4 | 1 | -4.9 | [-6.4, -3.6] | <0.001 | – |
+
+Key comparisons:
+
+- `no_smry` − `sensorllm`: **-4.9** macro-F1 (95% CI -6.4 to -3.6, 1 seed(s), 9 test subjects, bootstrap over subjects)
 
 Per-class F1 (uci · llama-3b):
 
 | Condition | walking | walking upstairs | walking downstairs | sitting | standing | lying |
 |---|---|---|---|---|---|---|
 | `sensorllm` | 96.7 | 95.4 | 97.6 | 88.8 | 89.7 | 100.0 |
+| `no_smry` | 96.9 | 96.8 | 97.5 | 77.7 | 83.0 | 86.7 |
 
 Example `sensorllm` input (uci, first test window):
 
@@ -47,8 +53,9 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 
 | Run | Test F1 | Acc | Val F1 | Best epoch | Minutes | Trainable params |
 |---|---|---|---|---|---|---|
+| `uci/llama-3b/no_smry/seed0` | 89.77 | 89.38 | 91.04 | 5 | 155.3 | 12,650,502 |
 | `uci/llama-3b/sensorllm/seed0` | 94.70 | 94.64 | 95.64 | 7 | 239.4 | 12,650,502 |
 
 ## Status
 
-1 finished runs. 2 of 3 jobs in the full config are not finished yet.
+2 finished runs. 1 of 3 jobs in the full config are not finished yet.
