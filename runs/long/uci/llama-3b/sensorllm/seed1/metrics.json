@@ -1,0 +1,267 @@
+{
+  "job": "uci/llama-3b/sensorllm/seed1",
+  "dataset": "uci",
+  "llm": "llama-3b",
+  "condition": "sensorllm",
+  "seed": 1,
+  "accuracy": 88.36104513064133,
+  "macro_f1": 88.62155271920773,
+  "weighted_f1": 88.2448662488174,
+  "per_class_f1": {
+    "walking": 97.11442786069652,
+    "walking upstairs": 96.91817215727949,
+    "walking downstairs": 97.34939759036145,
+    "sitting": 71.77777777777777,
+    "standing": 82.21476510067114,
+    "lying": 86.35477582846003
+  },
+  "support": {
+    "walking": 496,
+    "walking upstairs": 471,
+    "walking downstairs": 420,
+    "sitting": 491,
+    "standing": 532,
+    "lying": 537
+  },
+  "confusion": [
+    [
+      488,
+      6,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      14,
+      456,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      7,
+      8,
+      404,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      323,
+      139,
+      28
+    ],
+    [
+      0,
+      0,
+      0,
+      26,
+      490,
+      16
+    ],
+    [
+      0,
+      0,
+      4,
+      60,
+      30,
+      443
+    ]
+  ],
+  "val_macro_f1": 90.0784775279032,
+  "best_epoch": 6,
+  "history": [
+    {
+      "tag": "uci/llama-3b/sensorllm/seed1",
+      "epoch": 0,
+      "val_score": 58.99803045891783,
+      "val_macro_f1": 58.99803045891783,
+      "val_accuracy": 61.865189289012,
+      "improved": true,
+      "epoch_minutes": 29.27
+    },
+    {
+      "tag": "uci/llama-3b/sensorllm/seed1",
+      "epoch": 1,
+      "val_score": 73.43188656352227,
+      "val_macro_f1": 73.43188656352227,
+      "val_accuracy": 72.85318559556787,
+      "improved": true,
+      "epoch_minutes": 29.47
+    },
+    {
+      "tag": "uci/llama-3b/sensorllm/seed1",
+      "epoch": 2,
+      "val_score": 80.51850339198639,
+      "val_macro_f1": 80.51850339198639,
+      "val_accuracy": 78.67036011080333,
+      "improved": true,
+      "epoch_minutes": 29.63
+    },
+    {
+      "tag": "uci/llama-3b/sensorllm/seed1",
+      "epoch": 3,
+      "val_score": 85.85814863560806,
+      "val_macro_f1": 85.85814863560806,
+      "val_accuracy": 84.39519852262235,
+      "improved": true,
+      "epoch_minutes": 29.57
+    },
+    {
+      "tag": "uci/llama-3b/sensorllm/seed1",
+      "epoch": 4,
+      "val_score": 88.12768710473227,
+      "val_macro_f1": 88.12768710473227,
+      "val_accuracy": 86.79593721144968,
+      "improved": true,
+      "epoch_minutes": 29.53
+    },
+    {
+      "tag": "uci/llama-3b/sensorllm/seed1",
+      "epoch": 5,
+      "val_score": 88.88961225466217,
+      "val_macro_f1": 88.88961225466217,
+      "val_accuracy": 87.81163434903047,
+      "improved": true,
+      "epoch_minutes": 29.26
+    },
+    {
+      "tag": "uci/llama-3b/sensorllm/seed1",
+      "epoch": 6,
+      "val_score": 90.0784775279032,
+      "val_macro_f1": 90.0784775279032,
+      "val_accuracy": 89.19667590027701,
+      "improved": true,
+      "epoch_minutes": 29.24
+    },
+    {
+      "tag": "uci/llama-3b/sensorllm/seed1",
+      "epoch": 7,
+      "val_score": 89.3436949403367,
+      "val_macro_f1": 89.3436949403367,
+      "val_accuracy": 88.36565096952909,
+      "improved": false,
+      "epoch_minutes": 29.24
+    }
+  ],
+  "n_train": 6269,
+  "n_val": 1083,
+  "n_test": 2947,
+  "trainable_params": 12650502,
+  "tokens_per_channel": 129,
+  "encoder_dim": 1024,
+  "example_input": "The following motion sensor data come from a smartphone worn on the waist (accelerometer in g, gyroscope in rad/s), sampled at 50 Hz for 2.56 seconds.\nx-axis accelerometer: <acc_x_start>[129 sensor tokens]<acc_x_end>\ny-axis accelerometer: <acc_y_start>[129 sensor tokens]<acc_y_end>\nz-axis accelerometer: <acc_z_start>[129 sensor tokens]<acc_z_end>\nx-axis gyroscope: <gyro_x_start>[129 sensor tokens]<gyro_x_end>\ny-axis gyroscope: <gyro_y_start>[129 sensor tokens]<gyro_y_end>\nz-axis gyroscope: <gyro_z_start>[129 sensor tokens]<gyro_z_end>\nStatistics for each channel:\nx-axis accelerometer: Mean=0.994, StdDev=0.020\ny-axis accelerometer: Mean=-0.268, StdDev=0.010\nz-axis accelerometer: Mean=0.139, StdDev=0.020\nx-axis gyroscope: Mean=0.152, StdDev=0.103\ny-axis gyroscope: Mean=-0.008, StdDev=0.142\nz-axis gyroscope: Mean=0.046, StdDev=0.031\nQuestion: Which activity is the person performing? Options: walking, walking upstairs, walking downstairs, sitting, standing, lying.\nAnswer:",
+  "minutes": 239.98,
+  "config": {
+    "name": "long",
+    "out_dir": "runs/long",
+    "stage1_out_dir": "runs/main",
+    "data_root": "data",
+    "datasets_file": "configs/datasets.yaml",
+    "models_file": "configs/models.yaml",
+    "encoder": "chronos-large",
+    "datasets": [
+      "uci"
+    ],
+    "llms": [
+      "llama-3b"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "conditions": [
+      "sensorllm",
+      "no_smry",
+      "llm_random",
+      "llm_random_no_smry"
+    ],
+    "reference": "sensorllm",
+    "llm_dtype": "bfloat16",
+    "encoder_dtype": "bfloat16",
+    "stage1": {
+      "epochs": 2,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "max_answer_tokens": 160,
+      "max_trend_segments": 6,
+      "eval_max_samples": 512,
+      "eval_batch_size": 16,
+      "gradient_checkpointing": true,
+      "online_encoder": [
+        "pamap2"
+      ],
+      "preload_cache": false,
+      "num_workers": 2,
+      "log_every": 20,
+      "max_train_windows": null
+    },
+    "stage2": {
+      "epochs": 8,
+      "batch_size": 4,
+      "grad_accum": 8,
+      "lr": 0.0005,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "pool": "last",
+      "head_norm": true,
+      "train_llm": "frozen",
+      "lora": {
+        "r": 16,
+        "alpha": 32,
+        "dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ]
+      },
+      "eval_batch_size": 8,
+      "gradient_checkpointing": true,
+      "online_encoder": [
+        "pamap2"
+      ],
+      "preload_cache": false,
+      "num_workers": 2,
+      "log_every": 20,
+      "max_train_windows": null
+    },
+    "mlp": {
+      "hidden": [
+        512,
+        512
+      ],
+      "dropout": 0.1,
+      "epochs": 200,
+      "batch_size": 256,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 20
+    },
+    "_path": "configs\\matrix_long.yaml"
+  },
+  "condition_spec": {
+    "kind": "llm",
+    "sensor": true,
+    "stats": "real",
+    "llm_init": "pretrained",
+    "stage1": true,
+    "help": "Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2"
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  }
+}
