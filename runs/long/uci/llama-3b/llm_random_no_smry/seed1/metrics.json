@@ -1,0 +1,267 @@
+{
+  "job": "uci/llama-3b/llm_random_no_smry/seed1",
+  "dataset": "uci",
+  "llm": "llama-3b",
+  "condition": "llm_random_no_smry",
+  "seed": 1,
+  "accuracy": 89.82015609093993,
+  "macro_f1": 90.17157507920903,
+  "weighted_f1": 89.80861294406,
+  "per_class_f1": {
+    "walking": 97.70687936191426,
+    "walking upstairs": 97.31471535982814,
+    "walking downstairs": 97.86729857819904,
+    "sitting": 77.62747138397502,
+    "standing": 83.34833483348335,
+    "lying": 87.16475095785441
+  },
+  "support": {
+    "walking": 496,
+    "walking upstairs": 471,
+    "walking downstairs": 420,
+    "sitting": 491,
+    "standing": 532,
+    "lying": 537
+  },
+  "confusion": [
+    [
+      490,
+      3,
+      3,
+      0,
+      0,
+      0
+    ],
+    [
+      14,
+      453,
+      4,
+      0,
+      0,
+      0
+    ],
+    [
+      3,
+      3,
+      413,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      1,
+      373,
+      88,
+      29
+    ],
+    [
+      0,
+      0,
+      0,
+      47,
+      463,
+      22
+    ],
+    [
+      0,
+      1,
+      3,
+      50,
+      28,
+      455
+    ]
+  ],
+  "val_macro_f1": 90.44476833797337,
+  "best_epoch": 7,
+  "history": [
+    {
+      "tag": "uci/llama-3b/llm_random_no_smry/seed1",
+      "epoch": 0,
+      "val_score": 64.10704180339216,
+      "val_macro_f1": 64.10704180339216,
+      "val_accuracy": 65.83564173591874,
+      "improved": true,
+      "epoch_minutes": 25.45
+    },
+    {
+      "tag": "uci/llama-3b/llm_random_no_smry/seed1",
+      "epoch": 1,
+      "val_score": 77.64559927114318,
+      "val_macro_f1": 77.64559927114318,
+      "val_accuracy": 76.45429362880887,
+      "improved": true,
+      "epoch_minutes": 24.88
+    },
+    {
+      "tag": "uci/llama-3b/llm_random_no_smry/seed1",
+      "epoch": 2,
+      "val_score": 86.82414777563888,
+      "val_macro_f1": 86.82414777563888,
+      "val_accuracy": 85.41089566020314,
+      "improved": true,
+      "epoch_minutes": 24.76
+    },
+    {
+      "tag": "uci/llama-3b/llm_random_no_smry/seed1",
+      "epoch": 3,
+      "val_score": 89.70738612149016,
+      "val_macro_f1": 89.70738612149016,
+      "val_accuracy": 88.45798707294553,
+      "improved": true,
+      "epoch_minutes": 24.71
+    },
+    {
+      "tag": "uci/llama-3b/llm_random_no_smry/seed1",
+      "epoch": 4,
+      "val_score": 89.24279830282256,
+      "val_macro_f1": 89.24279830282256,
+      "val_accuracy": 87.99630655586334,
+      "improved": false,
+      "epoch_minutes": 24.71
+    },
+    {
+      "tag": "uci/llama-3b/llm_random_no_smry/seed1",
+      "epoch": 5,
+      "val_score": 89.69997022075637,
+      "val_macro_f1": 89.69997022075637,
+      "val_accuracy": 88.6426592797784,
+      "improved": false,
+      "epoch_minutes": 24.71
+    },
+    {
+      "tag": "uci/llama-3b/llm_random_no_smry/seed1",
+      "epoch": 6,
+      "val_score": 90.00414495348751,
+      "val_macro_f1": 90.00414495348751,
+      "val_accuracy": 88.82733148661127,
+      "improved": true,
+      "epoch_minutes": 24.73
+    },
+    {
+      "tag": "uci/llama-3b/llm_random_no_smry/seed1",
+      "epoch": 7,
+      "val_score": 90.44476833797337,
+      "val_macro_f1": 90.44476833797337,
+      "val_accuracy": 89.28901200369344,
+      "improved": true,
+      "epoch_minutes": 24.86
+    }
+  ],
+  "n_train": 6269,
+  "n_val": 1083,
+  "n_test": 2947,
+  "trainable_params": 12650502,
+  "tokens_per_channel": 129,
+  "encoder_dim": 1024,
+  "example_input": "The following motion sensor data come from a smartphone worn on the waist (accelerometer in g, gyroscope in rad/s), sampled at 50 Hz for 2.56 seconds.\nx-axis accelerometer: <acc_x_start>[129 sensor tokens]<acc_x_end>\ny-axis accelerometer: <acc_y_start>[129 sensor tokens]<acc_y_end>\nz-axis accelerometer: <acc_z_start>[129 sensor tokens]<acc_z_end>\nx-axis gyroscope: <gyro_x_start>[129 sensor tokens]<gyro_x_end>\ny-axis gyroscope: <gyro_y_start>[129 sensor tokens]<gyro_y_end>\nz-axis gyroscope: <gyro_z_start>[129 sensor tokens]<gyro_z_end>\nQuestion: Which activity is the person performing? Options: walking, walking upstairs, walking downstairs, sitting, standing, lying.\nAnswer:",
+  "minutes": 203.68,
+  "config": {
+    "name": "long",
+    "out_dir": "runs/long",
+    "stage1_out_dir": "runs/main",
+    "data_root": "data",
+    "datasets_file": "configs/datasets.yaml",
+    "models_file": "configs/models.yaml",
+    "encoder": "chronos-large",
+    "datasets": [
+      "uci"
+    ],
+    "llms": [
+      "llama-3b"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "conditions": [
+      "sensorllm",
+      "no_smry",
+      "llm_random",
+      "llm_random_no_smry"
+    ],
+    "reference": "sensorllm",
+    "llm_dtype": "bfloat16",
+    "encoder_dtype": "bfloat16",
+    "stage1": {
+      "epochs": 2,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "max_answer_tokens": 160,
+      "max_trend_segments": 6,
+      "eval_max_samples": 512,
+      "eval_batch_size": 16,
+      "gradient_checkpointing": true,
+      "online_encoder": [
+        "pamap2"
+      ],
+      "preload_cache": false,
+      "num_workers": 2,
+      "log_every": 20,
+      "max_train_windows": null
+    },
+    "stage2": {
+      "epochs": 8,
+      "batch_size": 4,
+      "grad_accum": 8,
+      "lr": 0.0005,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "pool": "last",
+      "head_norm": true,
+      "train_llm": "frozen",
+      "lora": {
+        "r": 16,
+        "alpha": 32,
+        "dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ]
+      },
+      "eval_batch_size": 8,
+      "gradient_checkpointing": true,
+      "online_encoder": [
+        "pamap2"
+      ],
+      "preload_cache": false,
+      "num_workers": 2,
+      "log_every": 20,
+      "max_train_windows": null
+    },
+    "mlp": {
+      "hidden": [
+        512,
+        512
+      ],
+      "dropout": 0.1,
+      "epochs": 200,
+      "batch_size": 256,
+      "lr": 0.001,
+      "weight_decay": 0.0001,
+      "patience": 20
+    },
+    "_path": "configs\\matrix_long.yaml"
+  },
+  "condition_spec": {
+    "kind": "llm",
+    "sensor": true,
+    "stats": "none",
+    "llm_init": "random",
+    "stage1": true,
+    "help": "Random LLM weights and no Mean/StdDev text"
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  }
+}
