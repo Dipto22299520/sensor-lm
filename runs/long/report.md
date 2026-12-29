@@ -12,13 +12,13 @@ Config: `matrix_long.yaml` · encoder `chronos-large` · reference condition `se
 |---|---|---|---|---|---|---|---|---|
 | `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 91.7 ± 4.3 | 91.5 ± 4.4 | 2 | – | – | – | – |
 | `no_smry` | Remove the Mean/StdDev text | 89.2 ± 0.8 | 88.8 ± 0.8 | 2 | -2.4 | [-3.7, -1.6] | <0.001 | 0.505 |
-| `llm_random` | Same LLM architecture, random weights | 90.4 | 90.1 | 1 | -4.3 | [-6.2, -2.8] | <0.001 | – |
+| `llm_random` | Same LLM architecture, random weights | 90.8 ± 0.7 | 90.5 ± 0.7 | 2 | -0.8 | [-2.0, +0.4] | 0.184 | 0.854 |
 | `llm_random_no_smry` | Random LLM weights and no Mean/StdDev text | 88.5 | 88.1 | 1 | -6.2 | [-8.2, -4.3] | <0.001 | – |
 
 Key comparisons:
 
 - `no_smry` − `sensorllm`: **-2.4** macro-F1 (95% CI -3.7 to -1.6, 2 seed(s), 9 test subjects, bootstrap over subjects)
-- `llm_random` − `sensorllm`: **-4.3** macro-F1 (95% CI -6.2 to -2.8, 1 seed(s), 9 test subjects, bootstrap over subjects)
+- `llm_random` − `sensorllm`: **-0.8** macro-F1 (95% CI -2.0 to +0.4, 2 seed(s), 9 test subjects, bootstrap over subjects)
 - `llm_random_no_smry` − `sensorllm`: **-6.2** macro-F1 (95% CI -8.2 to -4.3, 1 seed(s), 9 test subjects, bootstrap over subjects)
 
 Per-class F1 (uci · llama-3b):
@@ -27,7 +27,7 @@ Per-class F1 (uci · llama-3b):
 |---|---|---|---|---|---|---|
 | `sensorllm` | 96.9 | 96.2 | 97.5 | 80.3 | 86.0 | 93.2 |
 | `no_smry` | 97.0 | 96.8 | 96.9 | 76.4 | 83.9 | 84.3 |
-| `llm_random` | 97.0 | 96.0 | 97.3 | 78.2 | 86.9 | 86.7 |
+| `llm_random` | 97.0 | 96.1 | 97.4 | 79.6 | 87.5 | 87.5 |
 | `llm_random_no_smry` | 97.8 | 96.9 | 96.5 | 73.1 | 81.0 | 85.8 |
 
 Example `sensorllm` input (uci, first test window):
@@ -60,6 +60,7 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | Run | Test F1 | Acc | Val F1 | Best epoch | Minutes | Trainable params |
 |---|---|---|---|---|---|---|
 | `uci/llama-3b/llm_random/seed0` | 90.36 | 90.06 | 91.79 | 5 | 239.1 | 12,650,502 |
+| `uci/llama-3b/llm_random/seed1` | 91.32 | 91.04 | 91.52 | 7 | 239.1 | 12,650,502 |
 | `uci/llama-3b/llm_random_no_smry/seed0` | 88.53 | 88.12 | 88.84 | 7 | 203.9 | 12,650,502 |
 | `uci/llama-3b/no_smry/seed0` | 89.77 | 89.38 | 91.04 | 5 | 155.3 | 12,650,502 |
 | `uci/llama-3b/no_smry/seed1` | 88.66 | 88.19 | 89.83 | 4 | 202.8 | 12,650,502 |
@@ -68,4 +69,4 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 
 ## Status
 
-6 finished runs. 6 of 12 jobs in the full config are not finished yet.
+7 finished runs. 5 of 12 jobs in the full config are not finished yet.
