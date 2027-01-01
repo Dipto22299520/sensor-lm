@@ -125,6 +125,7 @@ Then run with `--datasets mhealth` / `--datasets pamap2` (or drop `--datasets` t
 | Several GPUs | add `--gpus 0,1,2,3` (one job per GPU; logs in `runs/main/_logs/`) |
 | One job | `python scripts/run_job.py configs/matrix_main.yaml --job uci/llama-3b/sensorllm/seed0` |
 | Report | `python scripts/analyze.py configs/matrix_main.yaml` -> `runs/main/report.md`, `results.csv` |
+| Tuned MLP baselines | `python scripts/tune_mlp.py configs/matrix_long.yaml --datasets uci --seeds 0 1 2 3 4` (picked on validation only) |
 | Layer probes | `python scripts/layer_probe.py configs/matrix_main.yaml --run uci/llama-3b/sensorllm/seed0` |
 | Smoke test | `python scripts/smoke_test.py` (offline, tiny random models, ~1 min; its numbers mean nothing) |
 

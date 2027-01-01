@@ -455,26 +455,25 @@ def mlp_features(cfg, ds, cond, data):
     return np.concatenate(feats, 1).astype(np.float32)
 
 
-def run_mlp(job, cfg, device):
-    cond = CONDITIONS[job.cond]
-    hp = cfg["mlp"]
-    out = Path(job.out_dir)
-    out.mkdir(parents=True, exist_ok=True)
-    timer = Timer()
-    set_seed(job.seed)
-    data = load_processed(cfg["data_root"], job.ds)
-    meta = data["meta"]
-    names = meta["label_names"]
-    splits = make_splits(data["subject"], _ds_cfg(cfg, job.ds))
-    Xf = mlp_features(cfg, job.ds, cond, data)
+def mlp_inputs(cfg, ds, cond, data, splits):
+    """Features standardized on the training subjects, and the number of Mean/StdDev columns (the last ones)."""
+    Xf = mlp_features(cfg, ds, cond, data)
     mu = Xf[splits["train"]].mean(0)
     sd = Xf[splits["train"]].std(0) + 1e-6
-    Xf = (Xf - mu) / sd
-    y = data["y"]
+    return (Xf - mu) / sd, (2 * data["X"].shape[1] if cond["stats"] == "real" else 0)
+
+
+def fit_mlp(Xf, n_stats, y, splits, names, hp, seed, device):
+    """Train one MLP with early stopping on validation macro-F1. The test split is only touched by evaluate("test")."""
+    set_seed(seed)
+    scale = hp.get("stats_scale", 1.0)  # weight of the few Mean/StdDev columns next to thousands of token features
+    if n_stats and scale != 1.0:
+        Xf = Xf.copy()
+        Xf[:, -n_stats:] *= scale
     T = {k: (torch.from_numpy(Xf[v]).to(device), torch.from_numpy(y[v]).to(device)) for k, v in splits.items()}
     model = MLP(Xf.shape[1], hp["hidden"], len(names), hp["dropout"]).to(device)
     opt = torch.optim.AdamW(model.parameters(), lr=hp["lr"], weight_decay=hp["weight_decay"])
-    g = torch.Generator(device="cpu").manual_seed(job.seed)
+    g = torch.Generator(device="cpu").manual_seed(seed)
 
     @torch.no_grad()
     def evaluate(split):
@@ -505,6 +504,20 @@ def run_mlp(job, cfg, device):
             if bad >= hp["patience"]:
                 break
     model.load_state_dict(best)
+    return model, evaluate, best_f1, best_ep, hist
+
+
+def run_mlp(job, cfg, device):
+    cond = CONDITIONS[job.cond]
+    hp = cfg["mlp"]
+    out = Path(job.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    timer = Timer()
+    data = load_processed(cfg["data_root"], job.ds)
+    names = data["meta"]["label_names"]
+    splits = make_splits(data["subject"], _ds_cfg(cfg, job.ds))
+    Xf, n_stats = mlp_inputs(cfg, job.ds, cond, data, splits)
+    model, evaluate, best_f1, best_ep, hist = fit_mlp(Xf, n_stats, data["y"], splits, names, hp, job.seed, device)
     lg, t = evaluate("test")
     pred = lg.argmax(1)
     met = classification_metrics(t, pred, names)
