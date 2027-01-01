@@ -15,12 +15,14 @@ Config: `matrix_long.yaml` · encoder `chronos-large` · reference condition `se
 | `llm_random` | Same LLM architecture, random weights | 91.1 ± 0.6 | 90.8 ± 0.6 | 3 | -1.3 | [-2.3, -0.2] | 0.010 | 0.602 |
 | `llm_random_no_smry` | Random LLM weights and no Mean/StdDev text | 89.3 ± 0.8 | 89.0 ± 0.8 | 3 | -3.0 | [-4.1, -1.8] | <0.001 | 0.327 |
 | `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 90.6 ± 0.4 | 90.3 ± 0.4 | 5 | -1.5 | [-2.5, -0.5] | 0.004 | 0.510 |
+| `chronos_mlp_stats` | Chronos + Mean/StdDev features + MLP | 94.9 ± 0.1 | 94.8 ± 0.1 | 5 | +2.6 | [+1.3, +3.9] | 0.001 | 0.307 |
 
 Key comparisons:
 
 - `no_smry` − `sensorllm`: **-2.9** macro-F1 (95% CI -4.4 to -1.4, 3 seed(s), 9 test subjects, bootstrap over subjects)
 - `llm_random` − `sensorllm`: **-1.3** macro-F1 (95% CI -2.3 to -0.2, 3 seed(s), 9 test subjects, bootstrap over subjects)
 - `llm_random_no_smry` − `sensorllm`: **-3.0** macro-F1 (95% CI -4.1 to -1.8, 3 seed(s), 9 test subjects, bootstrap over subjects)
+- `chronos_mlp_stats` − `sensorllm`: **+2.6** macro-F1 (95% CI +1.3 to +3.9, 3 seed(s), 9 test subjects, bootstrap over subjects)
 
 Per-class F1 (uci · llama-3b):
 
@@ -31,6 +33,7 @@ Per-class F1 (uci · llama-3b):
 | `llm_random` | 97.0 | 96.1 | 97.5 | 80.1 | 88.2 | 87.6 |
 | `llm_random_no_smry` | 97.7 | 97.2 | 97.5 | 75.2 | 81.9 | 86.6 |
 | `chronos_mlp` | 96.9 | 96.3 | 97.6 | 79.3 | 84.8 | 88.8 |
+| `chronos_mlp_stats` | 97.9 | 97.8 | 98.3 | 88.7 | 89.1 | 97.8 |
 
 Example `sensorllm` input (uci, first test window):
 
@@ -66,6 +69,11 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | `uci/_nollm/chronos_mlp/seed2` | 90.74 | 90.36 | 91.96 | 23 | 0.0 | 3,411,974 |
 | `uci/_nollm/chronos_mlp/seed3` | 90.04 | 89.75 | 91.78 | 28 | 0.1 | 3,411,974 |
 | `uci/_nollm/chronos_mlp/seed4` | 90.36 | 90.09 | 91.82 | 28 | 0.1 | 3,411,974 |
+| `uci/_nollm/chronos_mlp_stats/seed0` | 94.83 | 94.67 | 97.34 | 20 | 0.0 | 1,577,734 |
+| `uci/_nollm/chronos_mlp_stats/seed1` | 95.03 | 94.88 | 97.33 | 49 | 0.1 | 1,577,734 |
+| `uci/_nollm/chronos_mlp_stats/seed2` | 95.03 | 94.88 | 97.22 | 44 | 0.1 | 1,577,734 |
+| `uci/_nollm/chronos_mlp_stats/seed3` | 94.84 | 94.67 | 97.39 | 42 | 0.1 | 1,577,734 |
+| `uci/_nollm/chronos_mlp_stats/seed4` | 94.85 | 94.71 | 97.39 | 44 | 0.1 | 1,577,734 |
 | `uci/llama-3b/llm_random/seed0` | 90.36 | 90.06 | 91.79 | 5 | 239.1 | 12,650,502 |
 | `uci/llama-3b/llm_random/seed1` | 91.32 | 91.04 | 91.52 | 7 | 239.1 | 12,650,502 |
 | `uci/llama-3b/llm_random/seed2` | 91.53 | 91.28 | 92.37 | 6 | 240.4 | 12,650,502 |
@@ -81,4 +89,4 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 
 ## Status
 
-17 finished runs. 0 of 12 jobs in the full config are not finished yet.
+22 finished runs. 0 of 12 jobs in the full config are not finished yet.

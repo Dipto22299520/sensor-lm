@@ -1,0 +1,392 @@
+{
+  "job": "uci/_nollm/chronos_mlp_stats/seed3",
+  "dataset": "uci",
+  "llm": "_nollm",
+  "condition": "chronos_mlp_stats",
+  "seed": 3,
+  "accuracy": 94.67254835425857,
+  "macro_f1": 94.84368208407444,
+  "weighted_f1": 94.69829036205465,
+  "per_class_f1": {
+    "walking": 97.97979797979798,
+    "walking upstairs": 97.75880469583778,
+    "walking downstairs": 98.58490566037736,
+    "sitting": 88.32271762208069,
+    "standing": 88.79003558718861,
+    "lying": 97.62583095916429
+  },
+  "support": {
+    "walking": 496,
+    "walking upstairs": 471,
+    "walking downstairs": 420,
+    "sitting": 491,
+    "standing": 532,
+    "lying": 537
+  },
+  "confusion": [
+    [
+      485,
+      5,
+      5,
+      0,
+      1,
+      0
+    ],
+    [
+      8,
+      458,
+      5,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      1,
+      418,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      2,
+      0,
+      416,
+      71,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      33,
+      499,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      2,
+      21,
+      514
+    ]
+  ],
+  "val_macro_f1": 97.38800593319915,
+  "best_epoch": 42,
+  "history": [
+    {
+      "epoch": 13,
+      "val_macro_f1": 96.33479956137359
+    },
+    {
+      "epoch": 14,
+      "val_macro_f1": 96.41683879016752
+    },
+    {
+      "epoch": 15,
+      "val_macro_f1": 96.14673227158919
+    },
+    {
+      "epoch": 16,
+      "val_macro_f1": 96.52704001701717
+    },
+    {
+      "epoch": 17,
+      "val_macro_f1": 96.6265679347364
+    },
+    {
+      "epoch": 18,
+      "val_macro_f1": 96.73819714062215
+    },
+    {
+      "epoch": 19,
+      "val_macro_f1": 96.71865672546944
+    },
+    {
+      "epoch": 20,
+      "val_macro_f1": 97.14061290551736
+    },
+    {
+      "epoch": 21,
+      "val_macro_f1": 96.96345146101753
+    },
+    {
+      "epoch": 22,
+      "val_macro_f1": 96.5528595979262
+    },
+    {
+      "epoch": 23,
+      "val_macro_f1": 96.64301642298034
+    },
+    {
+      "epoch": 24,
+      "val_macro_f1": 97.2175029718697
+    },
+    {
+      "epoch": 25,
+      "val_macro_f1": 96.96808644417102
+    },
+    {
+      "epoch": 26,
+      "val_macro_f1": 97.05773078838443
+    },
+    {
+      "epoch": 27,
+      "val_macro_f1": 97.14387121818822
+    },
+    {
+      "epoch": 28,
+      "val_macro_f1": 96.73832327839698
+    },
+    {
+      "epoch": 29,
+      "val_macro_f1": 96.35247105312489
+    },
+    {
+      "epoch": 30,
+      "val_macro_f1": 96.81950654483256
+    },
+    {
+      "epoch": 31,
+      "val_macro_f1": 96.47545115513718
+    },
+    {
+      "epoch": 32,
+      "val_macro_f1": 96.89534992199617
+    },
+    {
+      "epoch": 33,
+      "val_macro_f1": 96.89244043907762
+    },
+    {
+      "epoch": 34,
+      "val_macro_f1": 96.7890566212136
+    },
+    {
+      "epoch": 35,
+      "val_macro_f1": 96.45122407183504
+    },
+    {
+      "epoch": 36,
+      "val_macro_f1": 96.98232820726378
+    },
+    {
+      "epoch": 37,
+      "val_macro_f1": 96.73679921643424
+    },
+    {
+      "epoch": 38,
+      "val_macro_f1": 96.84645826451431
+    },
+    {
+      "epoch": 39,
+      "val_macro_f1": 97.00645915650792
+    },
+    {
+      "epoch": 40,
+      "val_macro_f1": 96.93324580009742
+    },
+    {
+      "epoch": 41,
+      "val_macro_f1": 96.65483305008574
+    },
+    {
+      "epoch": 42,
+      "val_macro_f1": 97.38800593319915
+    },
+    {
+      "epoch": 43,
+      "val_macro_f1": 96.94851188151682
+    },
+    {
+      "epoch": 44,
+      "val_macro_f1": 96.9019698929349
+    },
+    {
+      "epoch": 45,
+      "val_macro_f1": 97.22884295195475
+    },
+    {
+      "epoch": 46,
+      "val_macro_f1": 97.27604984720648
+    },
+    {
+      "epoch": 47,
+      "val_macro_f1": 97.01282532829053
+    },
+    {
+      "epoch": 48,
+      "val_macro_f1": 97.17402336981924
+    },
+    {
+      "epoch": 49,
+      "val_macro_f1": 96.92977303122628
+    },
+    {
+      "epoch": 50,
+      "val_macro_f1": 96.93324580009742
+    },
+    {
+      "epoch": 51,
+      "val_macro_f1": 96.74357836328672
+    },
+    {
+      "epoch": 52,
+      "val_macro_f1": 96.8132448075359
+    },
+    {
+      "epoch": 53,
+      "val_macro_f1": 96.74193670213988
+    },
+    {
+      "epoch": 54,
+      "val_macro_f1": 96.74224808059766
+    },
+    {
+      "epoch": 55,
+      "val_macro_f1": 96.82262615076168
+    },
+    {
+      "epoch": 56,
+      "val_macro_f1": 96.98232820726378
+    },
+    {
+      "epoch": 57,
+      "val_macro_f1": 97.06207011043398
+    },
+    {
+      "epoch": 58,
+      "val_macro_f1": 96.81093888678431
+    },
+    {
+      "epoch": 59,
+      "val_macro_f1": 97.05436986003092
+    },
+    {
+      "epoch": 60,
+      "val_macro_f1": 96.89948799171349
+    },
+    {
+      "epoch": 61,
+      "val_macro_f1": 97.06064425651748
+    },
+    {
+      "epoch": 62,
+      "val_macro_f1": 97.14160295548169
+    }
+  ],
+  "n_train": 6269,
+  "n_val": 1083,
+  "n_test": 2947,
+  "trainable_params": 1577734,
+  "n_features": 6156,
+  "example_input": "6156 features: mean-pooled encoder tokens per channel + per-channel Mean/StdDev",
+  "minutes": 0.05,
+  "config": {
+    "name": "long",
+    "out_dir": "runs/long",
+    "stage1_out_dir": "runs/main",
+    "data_root": "data",
+    "datasets_file": "configs/datasets.yaml",
+    "models_file": "configs/models.yaml",
+    "encoder": "chronos-large",
+    "datasets": [
+      "uci"
+    ],
+    "llms": [
+      "llama-3b"
+    ],
+    "seeds": [
+      0,
+      1,
+      2
+    ],
+    "conditions": [
+      "sensorllm",
+      "no_smry",
+      "llm_random",
+      "llm_random_no_smry"
+    ],
+    "reference": "sensorllm",
+    "llm_dtype": "bfloat16",
+    "encoder_dtype": "bfloat16",
+    "stage1": {
+      "epochs": 2,
+      "batch_size": 8,
+      "grad_accum": 4,
+      "lr": 0.001,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "max_answer_tokens": 160,
+      "max_trend_segments": 6,
+      "eval_max_samples": 512,
+      "eval_batch_size": 16,
+      "gradient_checkpointing": true,
+      "online_encoder": [
+        "pamap2"
+      ],
+      "preload_cache": false,
+      "num_workers": 2,
+      "log_every": 20,
+      "max_train_windows": null
+    },
+    "stage2": {
+      "epochs": 8,
+      "batch_size": 4,
+      "grad_accum": 8,
+      "lr": 0.0005,
+      "weight_decay": 0.0,
+      "warmup_ratio": 0.03,
+      "max_grad_norm": 1.0,
+      "pool": "last",
+      "head_norm": true,
+      "train_llm": "frozen",
+      "lora": {
+        "r": 16,
+        "alpha": 32,
+        "dropout": 0.05,
+        "target_modules": [
+          "q_proj",
+          "k_proj",
+          "v_proj",
+          "o_proj"
+        ]
+      },
+      "eval_batch_size": 8,
+      "gradient_checkpointing": true,
+      "online_encoder": [
+        "pamap2"
+      ],
+      "preload_cache": false,
+      "num_workers": 2,
+      "log_every": 20,
+      "max_train_windows": null
+    },
+    "mlp": {
+      "hidden": [
+        256
+      ],
+      "dropout": 0.5,
+      "epochs": 200,
+      "batch_size": 256,
+      "lr": 0.0003,
+      "weight_decay": 0.01,
+      "patience": 20,
+      "stats_scale": 16.0
+    },
+    "_path": "configs\\matrix_long.yaml"
+  },
+  "condition_spec": {
+    "kind": "mlp",
+    "sensor": true,
+    "stats": "real",
+    "help": "Chronos + Mean/StdDev features + MLP"
+  },
+  "versions": {
+    "torch": "2.11.0+cu128",
+    "transformers": "4.57.6"
+  }
+}
