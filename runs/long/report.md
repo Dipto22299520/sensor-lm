@@ -16,6 +16,7 @@ Config: `matrix_long.yaml` · encoder `chronos-large` · reference condition `se
 | `llm_random_no_smry` | Random LLM weights and no Mean/StdDev text | 89.3 ± 0.8 | 89.0 ± 0.8 | 3 | -3.0 | [-4.1, -1.8] | <0.001 | 0.327 |
 | `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 90.6 ± 0.4 | 90.3 ± 0.4 | 5 | -1.5 | [-2.5, -0.5] | 0.004 | 0.510 |
 | `chronos_mlp_stats` | Chronos + Mean/StdDev features + MLP | 94.9 ± 0.1 | 94.8 ± 0.1 | 5 | +2.6 | [+1.3, +3.9] | 0.001 | 0.307 |
+| `stats_only` | Mean/StdDev features only + MLP | 79.6 ± 0.2 | 80.2 ± 0.2 | 5 | -12.8 | [-20.3, -6.3] | <0.001 | 0.020 |
 
 Key comparisons:
 
@@ -34,6 +35,7 @@ Per-class F1 (uci · llama-3b):
 | `llm_random_no_smry` | 97.7 | 97.2 | 97.5 | 75.2 | 81.9 | 86.6 |
 | `chronos_mlp` | 96.9 | 96.3 | 97.6 | 79.3 | 84.8 | 88.8 |
 | `chronos_mlp_stats` | 97.9 | 97.8 | 98.3 | 88.7 | 89.1 | 97.8 |
+| `stats_only` | 71.9 | 68.8 | 70.5 | 83.1 | 86.2 | 97.3 |
 
 Example `sensorllm` input (uci, first test window):
 
@@ -74,6 +76,11 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | `uci/_nollm/chronos_mlp_stats/seed2` | 95.03 | 94.88 | 97.22 | 44 | 0.1 | 1,577,734 |
 | `uci/_nollm/chronos_mlp_stats/seed3` | 94.84 | 94.67 | 97.39 | 42 | 0.1 | 1,577,734 |
 | `uci/_nollm/chronos_mlp_stats/seed4` | 94.85 | 94.71 | 97.39 | 44 | 0.1 | 1,577,734 |
+| `uci/_nollm/stats_only/seed0` | 79.69 | 80.22 | 85.71 | 34 | 0.0 | 4,870 |
+| `uci/_nollm/stats_only/seed1` | 79.46 | 80.01 | 86.30 | 42 | 0.0 | 4,870 |
+| `uci/_nollm/stats_only/seed2` | 79.55 | 80.12 | 86.88 | 58 | 0.0 | 4,870 |
+| `uci/_nollm/stats_only/seed3` | 79.96 | 80.49 | 86.48 | 34 | 0.0 | 4,870 |
+| `uci/_nollm/stats_only/seed4` | 79.50 | 80.05 | 85.14 | 31 | 0.0 | 4,870 |
 | `uci/llama-3b/llm_random/seed0` | 90.36 | 90.06 | 91.79 | 5 | 239.1 | 12,650,502 |
 | `uci/llama-3b/llm_random/seed1` | 91.32 | 91.04 | 91.52 | 7 | 239.1 | 12,650,502 |
 | `uci/llama-3b/llm_random/seed2` | 91.53 | 91.28 | 92.37 | 6 | 240.4 | 12,650,502 |
@@ -89,4 +96,4 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 
 ## Status
 
-22 finished runs. 0 of 12 jobs in the full config are not finished yet.
+27 finished runs. 0 of 12 jobs in the full config are not finished yet.
