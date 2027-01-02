@@ -12,7 +12,7 @@ Config: `matrix_long.yaml` · encoder `chronos-large` · reference condition `se
 |---|---|---|---|---|---|---|---|---|
 | `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 92.5 ± 2.7 | 92.3 ± 2.7 | 4 | – | – | – | – |
 | `no_smry` | Remove the Mean/StdDev text | 89.4 ± 0.7 | 89.0 ± 0.7 | 3 | -2.9 | [-4.4, -1.4] | <0.001 | 0.192 |
-| `llm_random` | Same LLM architecture, random weights | 91.1 ± 0.6 | 90.8 ± 0.6 | 3 | -1.3 | [-2.3, -0.2] | 0.010 | 0.602 |
+| `llm_random` | Same LLM architecture, random weights | 91.2 ± 0.6 | 91.0 ± 0.7 | 4 | -1.3 | [-2.5, -0.2] | 0.017 | 0.444 |
 | `llm_random_no_smry` | Random LLM weights and no Mean/StdDev text | 89.3 ± 0.8 | 89.0 ± 0.8 | 3 | -3.0 | [-4.1, -1.8] | <0.001 | 0.327 |
 | `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 90.6 ± 0.4 | 90.3 ± 0.4 | 5 | -1.9 | [-3.3, -0.6] | 0.005 | 0.264 |
 | `chronos_mlp_stats` | Chronos + Mean/StdDev features + MLP | 94.9 ± 0.1 | 94.8 ± 0.1 | 5 | +2.4 | [+1.2, +3.7] | <0.001 | 0.181 |
@@ -21,7 +21,7 @@ Config: `matrix_long.yaml` · encoder `chronos-large` · reference condition `se
 Key comparisons:
 
 - `no_smry` − `sensorllm`: **-2.9** macro-F1 (95% CI -4.4 to -1.4, 3 seed(s), 9 test subjects, bootstrap over subjects)
-- `llm_random` − `sensorllm`: **-1.3** macro-F1 (95% CI -2.3 to -0.2, 3 seed(s), 9 test subjects, bootstrap over subjects)
+- `llm_random` − `sensorllm`: **-1.3** macro-F1 (95% CI -2.5 to -0.2, 4 seed(s), 9 test subjects, bootstrap over subjects)
 - `llm_random_no_smry` − `sensorllm`: **-3.0** macro-F1 (95% CI -4.1 to -1.8, 3 seed(s), 9 test subjects, bootstrap over subjects)
 - `chronos_mlp_stats` − `sensorllm`: **+2.4** macro-F1 (95% CI +1.2 to +3.7, 4 seed(s), 9 test subjects, bootstrap over subjects)
 
@@ -31,7 +31,7 @@ Per-class F1 (uci · llama-3b):
 |---|---|---|---|---|---|---|
 | `sensorllm` | 96.9 | 96.1 | 97.7 | 83.9 | 86.7 | 93.9 |
 | `no_smry` | 96.9 | 96.2 | 97.0 | 77.1 | 84.1 | 85.2 |
-| `llm_random` | 97.0 | 96.1 | 97.5 | 80.1 | 88.2 | 87.6 |
+| `llm_random` | 97.3 | 96.4 | 97.5 | 80.1 | 88.2 | 87.9 |
 | `llm_random_no_smry` | 97.7 | 97.2 | 97.5 | 75.2 | 81.9 | 86.6 |
 | `chronos_mlp` | 96.9 | 96.3 | 97.6 | 79.3 | 84.8 | 88.8 |
 | `chronos_mlp_stats` | 97.9 | 97.8 | 98.3 | 88.7 | 89.1 | 97.8 |
@@ -84,6 +84,7 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | `uci/llama-3b/llm_random/seed0` | 90.36 | 90.06 | 91.79 | 5 | 239.1 | 12,650,502 |
 | `uci/llama-3b/llm_random/seed1` | 91.32 | 91.04 | 91.52 | 7 | 239.1 | 12,650,502 |
 | `uci/llama-3b/llm_random/seed2` | 91.53 | 91.28 | 92.37 | 6 | 240.4 | 12,650,502 |
+| `uci/llama-3b/llm_random/seed3` | 91.79 | 91.55 | 91.16 | 5 | 237.2 | 12,650,502 |
 | `uci/llama-3b/llm_random_no_smry/seed0` | 88.53 | 88.12 | 88.84 | 7 | 203.9 | 12,650,502 |
 | `uci/llama-3b/llm_random_no_smry/seed1` | 90.17 | 89.82 | 90.44 | 7 | 203.7 | 12,650,502 |
 | `uci/llama-3b/llm_random_no_smry/seed2` | 89.30 | 88.94 | 90.24 | 7 | 204.3 | 12,650,502 |
@@ -97,4 +98,4 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 
 ## Status
 
-28 finished runs. 0 of 12 jobs in the full config are not finished yet.
+29 finished runs. 0 of 12 jobs in the full config are not finished yet.
