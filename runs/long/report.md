@@ -10,26 +10,26 @@ Config: `matrix_long.yaml` · encoder `chronos-large` · reference condition `se
 
 | Condition | What changes | Macro-F1 | Accuracy | Seeds | Δ vs sensorllm | 95% CI | p (boot) | p (t) |
 |---|---|---|---|---|---|---|---|---|
-| `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 92.3 ± 3.3 | 92.2 ± 3.3 | 3 | – | – | – | – |
+| `sensorllm` | Full pipeline: sensor tokens + Mean/StdDev text, pretrained LLM, stage 1 + stage 2 | 92.5 ± 2.7 | 92.3 ± 2.7 | 4 | – | – | – | – |
 | `no_smry` | Remove the Mean/StdDev text | 89.4 ± 0.7 | 89.0 ± 0.7 | 3 | -2.9 | [-4.4, -1.4] | <0.001 | 0.192 |
 | `llm_random` | Same LLM architecture, random weights | 91.1 ± 0.6 | 90.8 ± 0.6 | 3 | -1.3 | [-2.3, -0.2] | 0.010 | 0.602 |
 | `llm_random_no_smry` | Random LLM weights and no Mean/StdDev text | 89.3 ± 0.8 | 89.0 ± 0.8 | 3 | -3.0 | [-4.1, -1.8] | <0.001 | 0.327 |
-| `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 90.6 ± 0.4 | 90.3 ± 0.4 | 5 | -1.5 | [-2.5, -0.5] | 0.004 | 0.510 |
-| `chronos_mlp_stats` | Chronos + Mean/StdDev features + MLP | 94.9 ± 0.1 | 94.8 ± 0.1 | 5 | +2.6 | [+1.3, +3.9] | 0.001 | 0.307 |
-| `stats_only` | Mean/StdDev features only + MLP | 79.6 ± 0.2 | 80.2 ± 0.2 | 5 | -12.8 | [-20.3, -6.3] | <0.001 | 0.020 |
+| `chronos_mlp` | Chronos tokens (mean-pooled) + MLP | 90.6 ± 0.4 | 90.3 ± 0.4 | 5 | -1.9 | [-3.3, -0.6] | 0.005 | 0.264 |
+| `chronos_mlp_stats` | Chronos + Mean/StdDev features + MLP | 94.9 ± 0.1 | 94.8 ± 0.1 | 5 | +2.4 | [+1.2, +3.7] | <0.001 | 0.181 |
+| `stats_only` | Mean/StdDev features only + MLP | 79.6 ± 0.2 | 80.2 ± 0.2 | 5 | -12.9 | [-20.0, -6.6] | <0.001 | 0.002 |
 
 Key comparisons:
 
 - `no_smry` − `sensorllm`: **-2.9** macro-F1 (95% CI -4.4 to -1.4, 3 seed(s), 9 test subjects, bootstrap over subjects)
 - `llm_random` − `sensorllm`: **-1.3** macro-F1 (95% CI -2.3 to -0.2, 3 seed(s), 9 test subjects, bootstrap over subjects)
 - `llm_random_no_smry` − `sensorllm`: **-3.0** macro-F1 (95% CI -4.1 to -1.8, 3 seed(s), 9 test subjects, bootstrap over subjects)
-- `chronos_mlp_stats` − `sensorllm`: **+2.6** macro-F1 (95% CI +1.3 to +3.9, 3 seed(s), 9 test subjects, bootstrap over subjects)
+- `chronos_mlp_stats` − `sensorllm`: **+2.4** macro-F1 (95% CI +1.2 to +3.7, 4 seed(s), 9 test subjects, bootstrap over subjects)
 
 Per-class F1 (uci · llama-3b):
 
 | Condition | walking | walking upstairs | walking downstairs | sitting | standing | lying |
 |---|---|---|---|---|---|---|
-| `sensorllm` | 97.1 | 96.4 | 97.7 | 82.8 | 86.4 | 93.7 |
+| `sensorllm` | 96.9 | 96.1 | 97.7 | 83.9 | 86.7 | 93.9 |
 | `no_smry` | 96.9 | 96.2 | 97.0 | 77.1 | 84.1 | 85.2 |
 | `llm_random` | 97.0 | 96.1 | 97.5 | 80.1 | 88.2 | 87.6 |
 | `llm_random_no_smry` | 97.7 | 97.2 | 97.5 | 75.2 | 81.9 | 86.6 |
@@ -93,7 +93,8 @@ Data: 10299 windows, 6 channels, window 128 samples at 50 Hz.
 | `uci/llama-3b/sensorllm/seed0` | 94.70 | 94.64 | 95.64 | 7 | 239.4 | 12,650,502 |
 | `uci/llama-3b/sensorllm/seed1` | 88.62 | 88.36 | 90.08 | 6 | 240.0 | 12,650,502 |
 | `uci/llama-3b/sensorllm/seed2` | 93.71 | 93.45 | 93.27 | 5 | 244.2 | 12,650,502 |
+| `uci/llama-3b/sensorllm/seed3` | 93.13 | 92.91 | 93.08 | 7 | 660.9 | 12,650,502 |
 
 ## Status
 
-27 finished runs. 0 of 12 jobs in the full config are not finished yet.
+28 finished runs. 0 of 12 jobs in the full config are not finished yet.
